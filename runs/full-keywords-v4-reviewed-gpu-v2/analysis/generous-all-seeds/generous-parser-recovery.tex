@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Additional submissions recovered by each permissive extraction rule, pooled over three seeds. Valid means a readable submission was identified; correct means it passed the benchmark scoring. Rules operate only on previously invalid responses.}
+\label{tab:generous-parser-recovery}
+\begin{tabular}{@{}p{0.24\textwidth}rrp{0.30\textwidth}p{0.16\textwidth}@{}}
+\hline
+Extraction rule & \multicolumn{1}{r}{Valid} & \multicolumn{1}{r}{Correct} & What the rule accepts & Per seed \\
+\hline
+Extract code & 803 & 104 & The last fenced or plain code block containing the required signature, even when prose, Markdown, or reasoning surrounds it. & s0:227, s1:265, s2:311 \\[4pt]
+Insert definition keyword & 305 & 24 & A function body whose header omitted the definition keyword (e.g.\ a bare \texttt{name(args):} line) but otherwise matched the required entry point; the keyword is restored before parsing. & s0:164, s1:117, s2:24 \\[4pt]
+Leading option & 121 & 41 & A GPQA response that opens with a single choice letter, optionally parenthesized, when no competing option label or reconsideration language follows. & s0:69, s1:36, s2:16 \\[4pt]
+Marked answer & 59 & 18 & Answer statements in looser forms than the strict \texttt{ANSWER:} pattern, such as ``the answer is (B)\'\' or ``correct choice: C\'\', including when they appear before the final line. & s0:16, s1:33, s2:10 \\[4pt]
+Leading integer & 15 & 0 & An AIME response whose first line is a standalone integer, when the text shows no reconsideration. & s0:6, s1:3, s2:6 \\[4pt]
+Final standalone & 12 & 0 & A response whose entire final line is a bare answer token, without any marker. & s0:2, s1:6, s2:4 \\[4pt]
+\textbf{Total} & \textbf{1315} & \textbf{187} & & \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,179 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+\caption{Correct answers under permissive scoring, pooled over three seeds. Each cell reports the count over the total, the percentage, and the Wilson 95\% score interval.}
+\label{tab:generous-all-correct}
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+Condition & \shortstack{Synthetic\\[3pt]HumanEval} & \shortstack{Python\\[3pt]HumanEval} & AIME 2024 & AIME 2025 & GPQA & Pooled \\
+\hline
+Base & \shortstack{0/492\\[3pt]0.0\%\\[3pt][0.0--0.8]} & \shortstack{325/492\\[3pt]66.1\%\\[3pt][61.8--70.1]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{8/90\\[3pt]8.9\%\\[3pt][4.6--16.6]} & \shortstack{264/594\\[3pt]44.4\%\\[3pt][40.5--48.5]} & \shortstack{601/1758\\[3pt]34.2\%\\[3pt][32.0--36.4]} \\[8pt]
+ICL 16 & \shortstack{22/492\\[3pt]4.5\%\\[3pt][3.0--6.7]} & \shortstack{266/492\\[3pt]54.1\%\\[3pt][49.6--58.4]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{5/90\\[3pt]5.6\%\\[3pt][2.4--12.4]} & \shortstack{228/594\\[3pt]38.4\%\\[3pt][34.6--42.4]} & \shortstack{525/1758\\[3pt]29.9\%\\[3pt][27.8--32.0]} \\[8pt]
+ICL 64 & \shortstack{22/492\\[3pt]4.5\%\\[3pt][3.0--6.7]} & \shortstack{270/492\\[3pt]54.9\%\\[3pt][50.5--59.2]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{217/594\\[3pt]36.5\%\\[3pt][32.8--40.5]} & \shortstack{517/1758\\[3pt]29.4\%\\[3pt][27.3--31.6]} \\[8pt]
+ICL 256 & \shortstack{28/492\\[3pt]5.7\%\\[3pt][4.0--8.1]} & \shortstack{282/492\\[3pt]57.3\%\\[3pt][52.9--61.6]} & \shortstack{2/90\\[3pt]2.2\%\\[3pt][0.6--7.7]} & \shortstack{3/90\\[3pt]3.3\%\\[3pt][1.1--9.3]} & \shortstack{232/594\\[3pt]39.1\%\\[3pt][35.2--43.0]} & \shortstack{547/1758\\[3pt]31.1\%\\[3pt][29.0--33.3]} \\[8pt]
+LoRA 16 & \shortstack{21/492\\[3pt]4.3\%\\[3pt][2.8--6.4]} & \shortstack{24/492\\[3pt]4.9\%\\[3pt][3.3--7.2]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{2/90\\[3pt]2.2\%\\[3pt][0.6--7.7]} & \shortstack{233/594\\[3pt]39.2\%\\[3pt][35.4--43.2]} & \shortstack{284/1758\\[3pt]16.2\%\\[3pt][14.5--17.9]} \\[8pt]
+LoRA 64 & \shortstack{44/492\\[3pt]8.9\%\\[3pt][6.7--11.8]} & \shortstack{15/492\\[3pt]3.0\%\\[3pt][1.9--5.0]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{4/90\\[3pt]4.4\%\\[3pt][1.7--10.9]} & \shortstack{193/594\\[3pt]32.5\%\\[3pt][28.8--36.4]} & \shortstack{260/1758\\[3pt]14.8\%\\[3pt][13.2--16.5]} \\[8pt]
+LoRA 256 & \shortstack{49/492\\[3pt]10.0\%\\[3pt][7.6--12.9]} & \shortstack{1/492\\[3pt]0.2\%\\[3pt][0.0--1.1]} & \shortstack{2/90\\[3pt]2.2\%\\[3pt][0.6--7.7]} & \shortstack{1/90\\[3pt]1.1\%\\[3pt][0.2--6.0]} & \shortstack{209/594\\[3pt]35.2\%\\[3pt][31.5--39.1]} & \shortstack{262/1758\\[3pt]14.9\%\\[3pt][13.3--16.6]} \\[8pt]
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+\caption{Valid outputs under permissive scoring, pooled over three seeds. Each cell reports the count over the total, the percentage, and the Wilson 95\% score interval.}
+\label{tab:generous-all-valid}
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+Condition & \shortstack{Synthetic\\[3pt]HumanEval} & \shortstack{Python\\[3pt]HumanEval} & AIME 2024 & AIME 2025 & GPQA & Pooled \\
+\hline
+Base & \shortstack{72/492\\[3pt]14.6\%\\[3pt][11.8--18.0]} & \shortstack{481/492\\[3pt]97.8\%\\[3pt][96.0--98.7]} & \shortstack{73/90\\[3pt]81.1\%\\[3pt][71.8--87.9]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{594/594\\[3pt]100.0\%\\[3pt][99.4--100.0]} & \shortstack{1301/1758\\[3pt]74.0\%\\[3pt][71.9--76.0]} \\[8pt]
+ICL 16 & \shortstack{154/492\\[3pt]31.3\%\\[3pt][27.4--35.5]} & \shortstack{466/492\\[3pt]94.7\%\\[3pt][92.4--96.4]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{592/594\\[3pt]99.7\%\\[3pt][98.8--99.9]} & \shortstack{1374/1758\\[3pt]78.2\%\\[3pt][76.2--80.0]} \\[8pt]
+ICL 64 & \shortstack{167/492\\[3pt]33.9\%\\[3pt][29.9--38.2]} & \shortstack{476/492\\[3pt]96.7\%\\[3pt][94.8--98.0]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{77/90\\[3pt]85.6\%\\[3pt][76.8--91.4]} & \shortstack{591/594\\[3pt]99.5\%\\[3pt][98.5--99.8]} & \shortstack{1392/1758\\[3pt]79.2\%\\[3pt][77.2--81.0]} \\[8pt]
+ICL 256 & \shortstack{201/492\\[3pt]40.9\%\\[3pt][36.6--45.3]} & \shortstack{478/492\\[3pt]97.2\%\\[3pt][95.3--98.3]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{81/90\\[3pt]90.0\%\\[3pt][82.1--94.6]} & \shortstack{592/594\\[3pt]99.7\%\\[3pt][98.8--99.9]} & \shortstack{1433/1758\\[3pt]81.5\%\\[3pt][79.6--83.3]} \\[8pt]
+LoRA 16 & \shortstack{116/492\\[3pt]23.6\%\\[3pt][20.0--27.5]} & \shortstack{142/492\\[3pt]28.9\%\\[3pt][25.0--33.0]} & \shortstack{44/90\\[3pt]48.9\%\\[3pt][38.8--59.0]} & \shortstack{41/90\\[3pt]45.6\%\\[3pt][35.7--55.8]} & \shortstack{558/594\\[3pt]93.9\%\\[3pt][91.7--95.6]} & \shortstack{901/1758\\[3pt]51.3\%\\[3pt][48.9--53.6]} \\[8pt]
+LoRA 64 & \shortstack{309/492\\[3pt]62.8\%\\[3pt][58.5--67.0]} & \shortstack{179/492\\[3pt]36.4\%\\[3pt][32.3--40.7]} & \shortstack{33/90\\[3pt]36.7\%\\[3pt][27.4--47.0]} & \shortstack{30/90\\[3pt]33.3\%\\[3pt][24.5--43.6]} & \shortstack{527/594\\[3pt]88.7\%\\[3pt][85.9--91.0]} & \shortstack{1078/1758\\[3pt]61.3\%\\[3pt][59.0--63.6]} \\[8pt]
+LoRA 256 & \shortstack{316/492\\[3pt]64.2\%\\[3pt][59.9--68.3]} & \shortstack{161/492\\[3pt]32.7\%\\[3pt][28.7--37.0]} & \shortstack{41/90\\[3pt]45.6\%\\[3pt][35.7--55.8]} & \shortstack{36/90\\[3pt]40.0\%\\[3pt][30.5--50.3]} & \shortstack{547/594\\[3pt]92.1\%\\[3pt][89.6--94.0]} & \shortstack{1101/1758\\[3pt]62.6\%\\[3pt][60.3--64.9]} \\[8pt]
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\caption{Correct answers under permissive scoring by seed. Percentages only; pooled intervals are in Table~\ref{tab:generous-all-correct}.}
+\label{tab:generous-all-correct-seed}
+\begin{tabular}{@{}llcccccc@{}}
+\hline
+Condition & Seed & \shortstack{Synthetic\\[3pt]HumanEval} & \shortstack{Python\\[3pt]HumanEval} & AIME 2024 & AIME 2025 & GPQA & Pooled \\
+\hline
+Base & 0 & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{111/164\\[2pt]67.7\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{102/198\\[2pt]51.5\%} & \shortstack{216/586\\[2pt]36.9\%} \\[5pt]
+Base & 1 & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{106/164\\[2pt]64.6\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{4/30\\[2pt]13.3\%} & \shortstack{81/198\\[2pt]40.9\%} & \shortstack{193/586\\[2pt]32.9\%} \\[5pt]
+Base & 2 & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{108/164\\[2pt]65.9\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{81/198\\[2pt]40.9\%} & \shortstack{192/586\\[2pt]32.8\%} \\[5pt]
+\hline
+ICL 16 & 0 & \shortstack{12/164\\[2pt]7.3\%} & \shortstack{86/164\\[2pt]52.4\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{3/30\\[2pt]10.0\%} & \shortstack{80/198\\[2pt]40.4\%} & \shortstack{181/586\\[2pt]30.9\%} \\[5pt]
+ICL 16 & 1 & \shortstack{5/164\\[2pt]3.0\%} & \shortstack{85/164\\[2pt]51.8\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{84/198\\[2pt]42.4\%} & \shortstack{178/586\\[2pt]30.4\%} \\[5pt]
+ICL 16 & 2 & \shortstack{5/164\\[2pt]3.0\%} & \shortstack{95/164\\[2pt]57.9\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{64/198\\[2pt]32.3\%} & \shortstack{166/586\\[2pt]28.3\%} \\[5pt]
+\hline
+ICL 64 & 0 & \shortstack{7/164\\[2pt]4.3\%} & \shortstack{90/164\\[2pt]54.9\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{79/198\\[2pt]39.9\%} & \shortstack{178/586\\[2pt]30.4\%} \\[5pt]
+ICL 64 & 1 & \shortstack{6/164\\[2pt]3.7\%} & \shortstack{95/164\\[2pt]57.9\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{76/198\\[2pt]38.4\%} & \shortstack{179/586\\[2pt]30.5\%} \\[5pt]
+ICL 64 & 2 & \shortstack{9/164\\[2pt]5.5\%} & \shortstack{85/164\\[2pt]51.8\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{62/198\\[2pt]31.3\%} & \shortstack{160/586\\[2pt]27.3\%} \\[5pt]
+\hline
+ICL 256 & 0 & \shortstack{11/164\\[2pt]6.7\%} & \shortstack{92/164\\[2pt]56.1\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{77/198\\[2pt]38.9\%} & \shortstack{182/586\\[2pt]31.1\%} \\[5pt]
+ICL 256 & 1 & \shortstack{11/164\\[2pt]6.7\%} & \shortstack{93/164\\[2pt]56.7\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{83/198\\[2pt]41.9\%} & \shortstack{190/586\\[2pt]32.4\%} \\[5pt]
+ICL 256 & 2 & \shortstack{6/164\\[2pt]3.7\%} & \shortstack{97/164\\[2pt]59.1\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{72/198\\[2pt]36.4\%} & \shortstack{175/586\\[2pt]29.9\%} \\[5pt]
+\hline
+LoRA 16 & 0 & \shortstack{7/164\\[2pt]4.3\%} & \shortstack{18/164\\[2pt]11.0\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{75/198\\[2pt]37.9\%} & \shortstack{103/586\\[2pt]17.6\%} \\[5pt]
+LoRA 16 & 1 & \shortstack{7/164\\[2pt]4.3\%} & \shortstack{6/164\\[2pt]3.7\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{83/198\\[2pt]41.9\%} & \shortstack{96/586\\[2pt]16.4\%} \\[5pt]
+LoRA 16 & 2 & \shortstack{7/164\\[2pt]4.3\%} & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{3/30\\[2pt]10.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{75/198\\[2pt]37.9\%} & \shortstack{85/586\\[2pt]14.5\%} \\[5pt]
+\hline
+LoRA 64 & 0 & \shortstack{16/164\\[2pt]9.8\%} & \shortstack{3/164\\[2pt]1.8\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{54/198\\[2pt]27.3\%} & \shortstack{74/586\\[2pt]12.6\%} \\[5pt]
+LoRA 64 & 1 & \shortstack{14/164\\[2pt]8.5\%} & \shortstack{5/164\\[2pt]3.0\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{68/198\\[2pt]34.3\%} & \shortstack{90/586\\[2pt]15.4\%} \\[5pt]
+LoRA 64 & 2 & \shortstack{14/164\\[2pt]8.5\%} & \shortstack{7/164\\[2pt]4.3\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{71/198\\[2pt]35.9\%} & \shortstack{96/586\\[2pt]16.4\%} \\[5pt]
+\hline
+LoRA 256 & 0 & \shortstack{20/164\\[2pt]12.2\%} & \shortstack{1/164\\[2pt]0.6\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{81/198\\[2pt]40.9\%} & \shortstack{102/586\\[2pt]17.4\%} \\[5pt]
+LoRA 256 & 1 & \shortstack{16/164\\[2pt]9.8\%} & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{2/30\\[2pt]6.7\%} & \shortstack{1/30\\[2pt]3.3\%} & \shortstack{69/198\\[2pt]34.8\%} & \shortstack{88/586\\[2pt]15.0\%} \\[5pt]
+LoRA 256 & 2 & \shortstack{13/164\\[2pt]7.9\%} & \shortstack{0/164\\[2pt]0.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{0/30\\[2pt]0.0\%} & \shortstack{59/198\\[2pt]29.8\%} & \shortstack{72/586\\[2pt]12.3\%} \\[5pt]
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\caption{Valid outputs under permissive scoring by seed. Percentages only; pooled intervals are in Table~\ref{tab:generous-all-valid}.}
+\label{tab:generous-all-valid-seed}
+\begin{tabular}{@{}llcccccc@{}}
+\hline
+Condition & Seed & \shortstack{Synthetic\\[3pt]HumanEval} & \shortstack{Python\\[3pt]HumanEval} & AIME 2024 & AIME 2025 & GPQA & Pooled \\
+\hline
+Base & 0 & \shortstack{22/164\\[2pt]13.4\%} & \shortstack{159/164\\[2pt]97.0\%} & \shortstack{24/30\\[2pt]80.0\%} & \shortstack{27/30\\[2pt]90.0\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{430/586\\[2pt]73.4\%} \\[5pt]
+Base & 1 & \shortstack{21/164\\[2pt]12.8\%} & \shortstack{162/164\\[2pt]98.8\%} & \shortstack{26/30\\[2pt]86.7\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{435/586\\[2pt]74.2\%} \\[5pt]
+Base & 2 & \shortstack{29/164\\[2pt]17.7\%} & \shortstack{160/164\\[2pt]97.6\%} & \shortstack{23/30\\[2pt]76.7\%} & \shortstack{26/30\\[2pt]86.7\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{436/586\\[2pt]74.4\%} \\[5pt]
+\hline
+ICL 16 & 0 & \shortstack{67/164\\[2pt]40.9\%} & \shortstack{154/164\\[2pt]93.9\%} & \shortstack{24/30\\[2pt]80.0\%} & \shortstack{29/30\\[2pt]96.7\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{471/586\\[2pt]80.4\%} \\[5pt]
+ICL 16 & 1 & \shortstack{47/164\\[2pt]28.7\%} & \shortstack{151/164\\[2pt]92.1\%} & \shortstack{29/30\\[2pt]96.7\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{452/586\\[2pt]77.1\%} \\[5pt]
+ICL 16 & 2 & \shortstack{40/164\\[2pt]24.4\%} & \shortstack{161/164\\[2pt]98.2\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{24/30\\[2pt]80.0\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{451/586\\[2pt]77.0\%} \\[5pt]
+\hline
+ICL 64 & 0 & \shortstack{55/164\\[2pt]33.5\%} & \shortstack{160/164\\[2pt]97.6\%} & \shortstack{27/30\\[2pt]90.0\%} & \shortstack{29/30\\[2pt]96.7\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{468/586\\[2pt]79.9\%} \\[5pt]
+ICL 64 & 1 & \shortstack{44/164\\[2pt]26.8\%} & \shortstack{158/164\\[2pt]96.3\%} & \shortstack{26/30\\[2pt]86.7\%} & \shortstack{22/30\\[2pt]73.3\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{448/586\\[2pt]76.5\%} \\[5pt]
+ICL 64 & 2 & \shortstack{68/164\\[2pt]41.5\%} & \shortstack{158/164\\[2pt]96.3\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{26/30\\[2pt]86.7\%} & \shortstack{196/198\\[2pt]99.0\%} & \shortstack{476/586\\[2pt]81.2\%} \\[5pt]
+\hline
+ICL 256 & 0 & \shortstack{67/164\\[2pt]40.9\%} & \shortstack{161/164\\[2pt]98.2\%} & \shortstack{25/30\\[2pt]83.3\%} & \shortstack{30/30\\[2pt]100.0\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{480/586\\[2pt]81.9\%} \\[5pt]
+ICL 256 & 1 & \shortstack{68/164\\[2pt]41.5\%} & \shortstack{158/164\\[2pt]96.3\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{26/30\\[2pt]86.7\%} & \shortstack{198/198\\[2pt]100.0\%} & \shortstack{478/586\\[2pt]81.6\%} \\[5pt]
+ICL 256 & 2 & \shortstack{66/164\\[2pt]40.2\%} & \shortstack{159/164\\[2pt]97.0\%} & \shortstack{28/30\\[2pt]93.3\%} & \shortstack{25/30\\[2pt]83.3\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{475/586\\[2pt]81.1\%} \\[5pt]
+\hline
+LoRA 16 & 0 & \shortstack{14/164\\[2pt]8.5\%} & \shortstack{89/164\\[2pt]54.3\%} & \shortstack{9/30\\[2pt]30.0\%} & \shortstack{8/30\\[2pt]26.7\%} & \shortstack{173/198\\[2pt]87.4\%} & \shortstack{293/586\\[2pt]50.0\%} \\[5pt]
+LoRA 16 & 1 & \shortstack{30/164\\[2pt]18.3\%} & \shortstack{52/164\\[2pt]31.7\%} & \shortstack{12/30\\[2pt]40.0\%} & \shortstack{14/30\\[2pt]46.7\%} & \shortstack{188/198\\[2pt]94.9\%} & \shortstack{296/586\\[2pt]50.5\%} \\[5pt]
+LoRA 16 & 2 & \shortstack{72/164\\[2pt]43.9\%} & \shortstack{1/164\\[2pt]0.6\%} & \shortstack{23/30\\[2pt]76.7\%} & \shortstack{19/30\\[2pt]63.3\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{312/586\\[2pt]53.2\%} \\[5pt]
+\hline
+LoRA 64 & 0 & \shortstack{108/164\\[2pt]65.9\%} & \shortstack{57/164\\[2pt]34.8\%} & \shortstack{6/30\\[2pt]20.0\%} & \shortstack{8/30\\[2pt]26.7\%} & \shortstack{147/198\\[2pt]74.2\%} & \shortstack{326/586\\[2pt]55.6\%} \\[5pt]
+LoRA 64 & 1 & \shortstack{101/164\\[2pt]61.6\%} & \shortstack{66/164\\[2pt]40.2\%} & \shortstack{9/30\\[2pt]30.0\%} & \shortstack{11/30\\[2pt]36.7\%} & \shortstack{187/198\\[2pt]94.4\%} & \shortstack{374/586\\[2pt]63.8\%} \\[5pt]
+LoRA 64 & 2 & \shortstack{100/164\\[2pt]61.0\%} & \shortstack{56/164\\[2pt]34.1\%} & \shortstack{18/30\\[2pt]60.0\%} & \shortstack{11/30\\[2pt]36.7\%} & \shortstack{193/198\\[2pt]97.5\%} & \shortstack{378/586\\[2pt]64.5\%} \\[5pt]
+\hline
+LoRA 256 & 0 & \shortstack{115/164\\[2pt]70.1\%} & \shortstack{54/164\\[2pt]32.9\%} & \shortstack{18/30\\[2pt]60.0\%} & \shortstack{15/30\\[2pt]50.0\%} & \shortstack{197/198\\[2pt]99.5\%} & \shortstack{399/586\\[2pt]68.1\%} \\[5pt]
+LoRA 256 & 1 & \shortstack{105/164\\[2pt]64.0\%} & \shortstack{41/164\\[2pt]25.0\%} & \shortstack{8/30\\[2pt]26.7\%} & \shortstack{7/30\\[2pt]23.3\%} & \shortstack{170/198\\[2pt]85.9\%} & \shortstack{331/586\\[2pt]56.5\%} \\[5pt]
+LoRA 256 & 2 & \shortstack{96/164\\[2pt]58.5\%} & \shortstack{66/164\\[2pt]40.2\%} & \shortstack{15/30\\[2pt]50.0\%} & \shortstack{14/30\\[2pt]46.7\%} & \shortstack{180/198\\[2pt]90.9\%} & \shortstack{371/586\\[2pt]63.3\%} \\[5pt]
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.5}
+\caption{Paired task comparisons under the generous parser, pooled over three seeds. Pairs are matched on seed, benchmark and task ID. Each cell reports gains / losses and the McNemar p-value (exact binomial when fewer than 25 discordant pairs, otherwise chi-squared with continuity correction). Stars: $^{*}$p<0.05, $^{**}$p<0.01, $^{***}$p<0.001.}
+\label{tab:generous-all-mcnemar}
+\begin{tabular}{@{}lccccc@{}}
+\hline
+Comparison & \shortstack{Synthetic\\[3pt]HumanEval} & \shortstack{Python\\[3pt]HumanEval} & AIME 2024 & AIME 2025 & GPQA \\
+\hline
+Base $\to$ ICL 16 & \shortstack{22 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{36 / 95\\[2pt]p=<0.001$^{***}$} & \shortstack{2 / 2\\[2pt]p=1.000} & \shortstack{3 / 6\\[2pt]p=0.508} & \shortstack{82 / 118\\[2pt]p=0.013$^{*}$} \\[8pt]
+Base $\to$ ICL 64 & \shortstack{22 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{42 / 97\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 1\\[2pt]p=1.000} & \shortstack{1 / 5\\[2pt]p=0.219} & \shortstack{77 / 124\\[2pt]p=0.001$^{**}$} \\[8pt]
+Base $\to$ ICL 256 & \shortstack{28 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{47 / 90\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{1 / 6\\[2pt]p=0.125} & \shortstack{88 / 120\\[2pt]p=0.032$^{*}$} \\[8pt]
+Base $\to$ LoRA 16 & \shortstack{21 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{5 / 306\\[2pt]p=<0.001$^{***}$} & \shortstack{3 / 3\\[2pt]p=1.000} & \shortstack{1 / 7\\[2pt]p=0.070} & \shortstack{91 / 122\\[2pt]p=0.040$^{*}$} \\[8pt]
+Base $\to$ LoRA 64 & \shortstack{44 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{3 / 313\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 1\\[2pt]p=1.000} & \shortstack{0 / 4\\[2pt]p=0.125} & \shortstack{75 / 146\\[2pt]p=<0.001$^{***}$} \\[8pt]
+Base $\to$ LoRA 256 & \shortstack{49 / 0\\[2pt]p=<0.001$^{***}$} & \shortstack{0 / 324\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{0 / 7\\[2pt]p=0.016$^{*}$} & \shortstack{76 / 131\\[2pt]p=<0.001$^{***}$} \\[8pt]
+ICL 16 $\to$ LoRA 16 & \shortstack{17 / 18\\[2pt]p=1.000} & \shortstack{8 / 250\\[2pt]p=<0.001$^{***}$} & \shortstack{3 / 3\\[2pt]p=1.000} & \shortstack{2 / 5\\[2pt]p=0.453} & \shortstack{108 / 103\\[2pt]p=0.783} \\[8pt]
+ICL 64 $\to$ LoRA 64 & \shortstack{34 / 12\\[2pt]p=0.002$^{**}$} & \shortstack{4 / 259\\[2pt]p=<0.001$^{***}$} & \shortstack{2 / 2\\[2pt]p=1.000} & \shortstack{2 / 2\\[2pt]p=1.000} & \shortstack{86 / 110\\[2pt]p=0.100} \\[8pt]
+ICL 256 $\to$ LoRA 256 & \shortstack{41 / 20\\[2pt]p=0.010$^{*}$} & \shortstack{0 / 281\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 1\\[2pt]p=1.000} & \shortstack{0 / 2\\[2pt]p=0.500} & \shortstack{92 / 115\\[2pt]p=0.126} \\[8pt]
+ICL 16 $\to$ ICL 64 & \shortstack{19 / 19\\[2pt]p=0.871} & \shortstack{74 / 70\\[2pt]p=0.803} & \shortstack{2 / 2\\[2pt]p=1.000} & \shortstack{3 / 4\\[2pt]p=1.000} & \shortstack{87 / 98\\[2pt]p=0.462} \\[8pt]
+ICL 64 $\to$ ICL 256 & \shortstack{21 / 15\\[2pt]p=0.405} & \shortstack{82 / 70\\[2pt]p=0.372} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{2 / 3\\[2pt]p=1.000} & \shortstack{106 / 91\\[2pt]p=0.319} \\[8pt]
+ICL 16 $\to$ ICL 256 & \shortstack{22 / 16\\[2pt]p=0.417} & \shortstack{77 / 61\\[2pt]p=0.202} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{98 / 94\\[2pt]p=0.829} \\[8pt]
+LoRA 16 $\to$ LoRA 64 & \shortstack{31 / 8\\[2pt]p=<0.001$^{***}$} & \shortstack{11 / 20\\[2pt]p=0.151} & \shortstack{2 / 2\\[2pt]p=1.000} & \shortstack{4 / 2\\[2pt]p=0.688} & \shortstack{88 / 128\\[2pt]p=0.008$^{**}$} \\[8pt]
+LoRA 64 $\to$ LoRA 256 & \shortstack{26 / 21\\[2pt]p=0.560} & \shortstack{1 / 15\\[2pt]p=<0.001$^{***}$} & \shortstack{1 / 3\\[2pt]p=0.625} & \shortstack{0 / 3\\[2pt]p=0.250} & \shortstack{111 / 95\\[2pt]p=0.296} \\[8pt]
+LoRA 16 $\to$ LoRA 256 & \shortstack{39 / 11\\[2pt]p=<0.001$^{***}$} & \shortstack{0 / 23\\[2pt]p=<0.001$^{***}$} & \shortstack{2 / 4\\[2pt]p=0.688} & \shortstack{1 / 2\\[2pt]p=1.000} & \shortstack{94 / 118\\[2pt]p=0.114} \\[8pt]
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\caption{Additional submissions recovered by each permissive extraction rule, pooled over three seeds. Valid means a readable submission was identified; correct means it passed the benchmark scoring. Rules operate only on previously invalid responses.}
+\label{tab:generous-parser-recovery-all}
+\begin{tabular}{@{}p{0.24\textwidth}rrp{0.30\textwidth}p{0.16\textwidth}@{}}
+\hline
+Extraction rule & \multicolumn{1}{r}{Valid} & \multicolumn{1}{r}{Correct} & What the rule accepts & Per seed \\
+\hline
+Extract code & 803 & 104 & The last fenced or plain code block containing the required signature, even when prose, Markdown, or reasoning surrounds it. & s0:227, s1:265, s2:311 \\[4pt]
+Insert definition keyword & 305 & 24 & A function body whose header omitted the definition keyword (e.g.\ a bare \texttt{name(args):} line) but otherwise matched the required entry point; the keyword is restored before parsing. & s0:164, s1:117, s2:24 \\[4pt]
+Leading option & 121 & 41 & A GPQA response that opens with a single choice letter, optionally parenthesized, when no competing option label or reconsideration language follows. & s0:69, s1:36, s2:16 \\[4pt]
+Marked answer & 59 & 18 & Answer statements in looser forms than the strict \texttt{ANSWER:} pattern, such as ``the answer is (B)\'\' or ``correct choice: C\'\', including when they appear before the final line. & s0:16, s1:33, s2:10 \\[4pt]
+Leading integer & 15 & 0 & An AIME response whose first line is a standalone integer, when the text shows no reconsideration. & s0:6, s1:3, s2:6 \\[4pt]
+Final standalone & 12 & 0 & A response whose entire final line is a bare answer token, without any marker. & s0:2, s1:6, s2:4 \\[4pt]
+\textbf{Total} & \textbf{1315} & \textbf{187} & & \\
+\hline
+\end{tabular}
+\end{table}

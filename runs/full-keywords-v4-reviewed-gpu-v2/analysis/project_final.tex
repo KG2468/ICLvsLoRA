@@ -1,0 +1,789 @@
+\documentclass{article}
+
+\usepackage{nips15submit_e}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage[round,authoryear]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta}
+
+\nipsfinalcopy
+
+\title{Comparing LoRA and Persistent In-Context Learning
+on a Synthetic Transpiled Language}
+
+\author{
+\normalfont
+Ganesh Sankar \quad
+Kinjal Govil \quad
+Surya Ramkumar \quad
+Chandrark Muddana
+}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{abstract}
+We investigate how LoRA fine-tuning and persistent in-context
+learning (ICL) compare in learning new capabilities and
+preserving existing ones. To study this, we create a synthetic
+version of Python that introduces unfamiliar syntax while
+preserving its underlying semantics. We adapt Qwen3.5-2B
+using both methods with the same set of examples and evaluate
+its performance on the synthetic language, standard Python,
+and unrelated reasoning tasks. Across three random seeds, we
+find that after accounting for common output formatting and syntax
+errors, LoRA performs better on the synthetic language when
+given more training examples, while ICL better preserves
+performance on standard Python. By examining the model's
+responses, we find that many of LoRA's failures arise from
+incorrect syntax and repetitive reasoning. By adjusting our parser to
+account for these errors, we recover some correct solutions
+that were initially marked as incorrect.
+
+
+
+\end{abstract}
+
+\section{Introduction}
+
+Consider a coding agent that combs through large specialized codebases and has to adapt to be able to contribute properly. The agent must use experience from previous tasks to improve its performance on later ones. A convention that helps the agent write one program, however, may be inappropriate for its next task. \citet{mirtaheri2026} studied how agents can reuse experience across tasks in the same environment by retaining it in context or updating the model’s weights. We ask how these approaches compare when the task changes and the conventions the model has learned no longer apply.
+
+We compare two ways of learning from the same examples. With low-rank adaptation (LoRA), we train a small set of additional parameters while keeping the model’s original weights fixed \citep{hu2022lora}. The resulting adapter can be used without including the training examples in every prompt. With in-context learning (ICL), the model instead receives the examples directly in its prompt and its weights remain unchanged. Keeping earlier examples in the prompt consumes part of the context window. When the task changes, those examples may become irrelevant, and irrelevant context can reduce accuracy on the new task \citep{shi2023}.
+
+We study this question, by creating a synthetic programming language that modifies Python syntax while preserving its underlying
+semantics. This controlled setting allows us to test both whether the model can learn a new convention and whether it can switch back when asked. We compare LoRA and persistent ICL using Qwen3.5-2B under matched adaptation
+datasets. We also evaluate the model on AIME mathematics problems and GPQA Diamond science questions to see whether the effects of adaptation extend beyond code.
+
+\section{Background and Related Work}
+
+During pretraining, LLMs are exposed to large corpora containing natural language text and source code across various programming languages. Through this process, LLMs learn syntactic and semantic patterns that enable them to generate code in commonly used programming languages. We want to investigate how LLMs perform on new synthetic languages that they haven't seen before.
+
+There are two common ways to adapt a model to something it has not seen before. In-context learning (ICL) puts examples of the new task directly in the prompt and leaves the model's weights unchanged. Fine-tuning instead updates the weights using training examples. Full fine-tuning updates every parameter. Low-rank adaptation (LoRA) freezes the original weights and trains a small set of extra low-rank matrices instead (Hu et al., 2022). Either way, the question is the same: can a model learn rules that differ from what it saw in pretraining, or does it fall back on familiar patterns?
+
+
+Thimmaiah et al. (2026) study how models follow programming-language rules that differ from those seen during pretraining. Their experiments include changing the meanings of familiar operators and introducing new symbols. Performance declines under these changes, suggesting that models struggle to apply supplied rules when familiar programming patterns no longer hold. They find that models often rely on previous learned patterns rather than the new language's rules. Giagnorio et al. (2025) compare adaptation methods for code generation in low-resource programming languages, including R and Racket. In their experiments, fine-tuning generally benefits smaller models, while ICL becomes more effective for larger models; the results also depend on the target language
+
+
+There have been many works comparing in-context learning (ICL) and fine-tuning (FT). However, earlier comparisons were not always made under equal experimental conditions, making it difficult to determine whether performance differences came from the adaptation method itself. \citet{mosbach2023} addresses this by comparing FT and ICL using the same underlying models and number of training examples across NLP tasks. We follow a similar approach by comparing LoRA and ICL using the same model and training examples.
+
+While \citet{mosbach2023} focus on natural-language tasks, where the underlying data distributions can be difficult to characterize, \citet{ghosh2026} proposes using synthetic languages to compare FT and ICL. The benefit of this is that since these languages are generated using predefined grammatical rules, the researchers can control the training examples and directly measure whether models learn the intended syntactic patterns. Specifically, they measure whether models assign higher probabilities to grammatically valid strings than invalid ones. They find that Fine Tuning generally performs better than ICL at learning these syntactic patterns. Building off their work, instead of using synthetic grammers, we decide to use a synthetic programming language to study how different adaptation methods learn unfamiliar syntax.
+
+Another important question we aim to address is whether adapting an LLM to a new task affects its existing capabilities. \citet{biderman2024lora} investigate this by comparing LoRA and full fine-tuning across two domains, programming and mathematics. They use two training approaches: continued pretraining (CPT) and instruction fine-tuning (IFT), resulting in four experimental settings. In CPT, the pretrained model is additionally trained on a massive corpus of data, which in this case is StarCoder-Python for the programming domain and OpenWebMath for mathematics. In IFT, the pretrained model is trained on instruction-response pairs from Magicoder for programming or MetaMathQA for mathematics. Our experiments more closely align with their programming IFT setting. Across these four experimental settings, the authors compare full fine-tuning with LoRA adapters of ranks \(r = 16, 64, 256\).
+
+They evaluate how well each Llama-2-7B model learns these tasks using HumanEval for programming and GSM8K for mathematics. They also evaluate performance on unrelated reasoning benchmarks such as HellaSwag (a benchmark for commonsense reasoning), ARC-Challenge(a benchmark for scientific reasoning) , and WinoGrande (a benchmark for language understanding) to measure model forgetting. One point of emphasis in the paper is how LoRA and full fine-tuning differ in their trade-off between learning and forgetting. To illustrate this, they plot HumanEval accuracy on the y-axis and average performance on unrelated reasoning benchmarks on the x-axis. As the LoRA rank increases, they discover that performance on HumanEval generally improves, while performance on previously learned tasks decreases. Conversely, lower-rank LoRA adapters preserve more of the model's existing capabilities but are less effective at learning the target tasks. They find that when LoRA and full fine-tuning achieve similar performance on programming tasks, LoRA retains more of the model's existing capabilities. However, for mathematical tasks, full fine-tuning can provide a better balance between learning new capabilities and preserving existing ones.
+
+
+\citet{bohnet2025} compare full fine-tuning, LoRA, and ICL using limited training examples across several tasks. They find that LoRA provides a good balance between learning new skills and preserving existing capabilities, while ICL performs better for certain tasks but struggles with more complex skills such as planning.  We follow a similar experimental approach by comparing LoRA and ICL using a limited number of examples, but we keep the training examples in context when measuring ICL on other tasks. This is important because otherwise ICL is just the base model and would not show any forgetting. Our approach is also more practical as long running agents tend to interact with material from multiple different domains in one session, so forgetting caused by context focus on a different task should be studied.
+
+\citet{kotha2024} investigates whether performance degradation after fine-tuning necessarily means that a model has forgotten its original capabilities. They suggest that fine-tuning can change how a model identifies the task it is being asked to perform, rather than completely removing its previous knowledge. They demonstrate that changing the input prompt can recover some capabilities that appeared to be lost after fine-tuning. This distinction is important for interpreting our results, as degradation in ordinary Python performance may reflect interference from the synthetic language rather than a loss of underlying programming capabilities.
+
+
+In our work, we compare LoRA and persistent ICL using Qwen3.5-2B on a new programming language created by modifying Python syntax. We use the same examples for both methods and evaluate whether the model can solve unseen programming problems in the new language. We also test whether learning the new language affects its performance on ordinary Python, mathematics, and question-answering tasks.
+
+
+
+\section{Methods}
+
+\subsection{Synthetic Programming Language}
+We create a one-to-one mapping between 29 Python keywords
+and randomly generated pseudowords. The mapping is generated
+using a random seed to ensure reproducibility. These pseudowords
+have a character length up to 5, are arbitrarily chosen, and
+are generated by randomly permuting consonants and vowels.
+For example, the keyword def is replaced by pil, and return
+is replaced by wert. An example of the translation is
+illustrated in Figure~\ref{fig:transpilation}.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \textbf{Original Python}
+        \begin{lstlisting}[
+            basicstyle=\ttfamily\small,
+            frame=single,
+            backgroundcolor=\color{gray!8},
+            columns=fullflexible
+        ]
+def square(x):
+    return x * x
+        \end{lstlisting}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \textbf{Synthetic Language}
+        \begin{lstlisting}[
+            basicstyle=\ttfamily\small,
+            frame=single,
+            backgroundcolor=\color{gray!8},
+            columns=fullflexible
+        ]
+pil square(x):
+    wert x * x
+        \end{lstlisting}
+    \end{minipage}
+    \caption{Example of deterministic keyword substitution
+    from Python to our synthetic programming language.
+    The syntax is modified while the underlying program
+    semantics are preserved.}
+    \label{fig:transpilation}
+\end{figure}
+By preserving the underlying structure and semantics of Python, we can study whether the model can learn unfamiliar syntax without changing the underlying programming problems. This allows us to see whether the model can distinguish new syntactical rules and also see whether the model can still correctly solve programming problems. 
+
+We use examples from the Mostly Basic Python Problems (MBPP) dataset \citep{austin2021mbpp} to teach the model this language. Each example consists of a programming prompt and its
+corresponding solution, which is converted to our
+synthetic language. We consider training sizes of 16, 64, and 256 examples, with the same underlying examples used for LoRA and ICL within each experimental condition. We experiment across three seeds for reproducibility. For each seed, we randomly shuffle the MBPP training split and select the first N examples, ensuring that the smaller datasets are subsets of the larger datasets. LoRA and ICL receive identical examples within each experimental condition. Each seed also determines the pseudoword mapping, so the model must learn a different surface vocabulary in each seed.
+
+
+
+
+
+\subsection{LoRA Fine-Tuning}
+
+Low-rank adaptation (LoRA) adapts a pretrained model by
+learning low-rank updates to selected weight matrices while
+keeping the original weights fixed \citep{hu2022lora}.
+This reduces the number of trainable parameters compared
+with full fine-tuning, making it practical to evaluate
+multiple adaptation conditions with limited compute.
+
+For a pretrained weight matrix $W$ with dimensions
+$d_{\mathrm{out}} \times d_{\mathrm{in}}$, the adapted
+matrix is
+\begin{equation}
+    W' = W + \frac{\alpha}{r}BA,
+\end{equation}
+where $A$ has dimensions $r \times d_{\mathrm{in}}$,
+$B$ has dimensions $d_{\mathrm{out}} \times r$, and
+$r$ is the LoRA rank. During training, $W$ remains fixed
+while $A$ and $B$ are learned. The rank limits the
+expressiveness of the update, while $\alpha/r$ controls
+its scale. For each adapted matrix, LoRA trains
+$r(d_{\mathrm{in}} + d_{\mathrm{out}})$ parameters
+instead of $d_{\mathrm{in}}d_{\mathrm{out}}$.
+
+We fine-tune LoRA adapters for Qwen3.5-2B using
+$N \in \{16,64,256\}$ synthetic MBPP examples. Each
+example pairs a programming problem with its solution
+translated into the synthetic language. Varying the
+number of examples allows us to examine how the amount
+of adaptation data affects learning the unfamiliar
+syntax. We discuss our hyperparameter selection in Table~\ref{tab:hyperparameters}, where we summarize
+our choices.
+
+During evaluation, the adapter remains active, but the
+training examples are not included in the prompt.
+We evaluate the adapted model on synthetic HumanEval
+to measure learning of the new language, and on ordinary
+Python HumanEval, AIME, and GPQA Diamond to assess potential forgetting of existing capabilities. Keeping the
+adapter active across all benchmarks allows us to
+examine whether adaptation affects performance when
+the learned synthetic-language conventions no longer
+apply.
+
+
+
+\subsection{Persistent In-Context Learning}
+
+For in-context learning (ICL), we use the same pretrained
+model without updating its weights. Instead, we provide
+$N \in \{16,64,256\}$ synthetic MBPP examples directly
+in the model's context. Each example consists of an MBPP
+programming problem paired with its corresponding solution
+translated into the synthetic language.
+
+As illustrated in Figure~\ref{fig:persistent-icl},
+these examples remain in context even when the model
+is asked to solve unrelated tasks. If we remove these examples, we are simply evaluating the base model and can no longer measure the effects of in-context learning on new tasks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.88,
+    transform shape,
+    font=\small,
+    box/.style={
+        draw,
+        rounded corners=2pt,
+        align=center,
+        minimum height=0.75cm
+    },
+    model/.style={
+        box,
+        text width=3.2cm
+    },
+    context/.style={
+        box,
+        text width=4.3cm
+    },
+    eval/.style={
+        box,
+        text width=2.1cm
+    },
+    arrow/.style={
+        -{Stealth[length=2mm]},
+        thin
+    }
+]
+
+\node[model] (model) {\textbf{Qwen3.5-2B}};
+
+\node[context, below=0.55cm of model] (context) {
+    \textbf{Persistent context} \\
+    Synthetic MBPP examples \\
+    ($N \in \{16,64,256\}$)
+};
+
+\node[eval, below=0.9cm of context] (py) {
+    Python\\HumanEval
+};
+
+\node[eval, left=0.5cm of py] (syn) {
+    Synthetic\\HumanEval
+};
+
+\node[eval, right=0.5cm of py] (reason) {
+    AIME / GPQA
+};
+
+\draw[arrow] (model) -- (context);
+\draw[arrow] (context) -- (syn);
+\draw[arrow] (context) -- (py);
+\draw[arrow] (context) -- (reason);
+
+\end{tikzpicture}
+\caption{Persistent ICL evaluation setup. Synthetic MBPP
+examples remain in context across all evaluation benchmarks.}
+\label{fig:persistent-icl}
+\end{figure}
+
+\subsection{Generation}
+The model generates output through a two-phase system. It is first
+run in reasoning mode with a maximum generation limit of 2,048
+tokens. If the model generates a stop token during this phase, the
+output is parsed for a valid response to the evaluation question.
+If no valid answer is extracted and the question is not a coding
+task, the second phase is initiated, in which the model is given
+25 additional tokens without reasoning to generate a final answer.
+The motivation for this is that the model may have arrived at an
+answer but produced it in a format that the parser could not
+process. Coding questions do not receive this additional
+opportunity, as producing well-formed code is itself an important
+part of code generation.
+
+If the model instead stops generating because it reaches the token
+limit, it is given the opportunity to generate a final answer
+without reasoning, regardless of the question type. Coding
+questions receive 750 additional tokens rather than 25 to allow
+for the generation of a complete program.
+
+Upon inspecting the output traces, we observed that nearly all
+generations that reached the 2,048-token limit were stuck in
+repetitive reasoning loops, often having already arrived at the
+correct answer but failing to produce a final response. Prior
+work has found that smaller reasoning models are more susceptible
+to repetitive reasoning loops \citep{pipis2026loops}. This
+behavior is also documented specifically for Qwen3.5-2B
+\citep{qwen35modelcard}. Since our goal is to measure model learning and forgetting rather than the model's ability to terminate its reasoning, the non-reasoning
+second phase allows us to mitigate the effects of these loops
+on our evaluation.
+
+
+\section{Experiments}
+
+We evaluate the original base model, LoRA, and persistent ICL across three random seeds and $N \in \{16, 64, 256\}$ adaptation examples.
+
+\subsection{Learning the Synthetic Language}
+
+Our first goal was to understand how well LoRA and ICL help a model learn an unfamiliar programming language. To test this, we evaluate both methods on HumanEval, a dataset from OpenAI containing 164 Python programming problems that are disjoint from our MBPP training examples.
+
+For each problem, we translate the Python function signature and docstring into our synthetic language and ask the model in a prompt based manner to generate a solution in our synthetic language. We then translate the generated code back into Python and run the original HumanEval tests to check whether the solution is correct.
+
+We measure two outcomes: \textbf{parse validity}, which checks whether the generated program can be converted into syntactically valid Python, and \textbf{pass@1}, which measures the percentage of problems whose generated solutions are correct. This allows us to 1) see whether the model is learning to generate responses in the new language and 2) if it able to still correctly correctly solve problems using the language.
+
+\subsection{Interference with Existing Capabilities}
+
+Our second goal was to understand whether learning the new 
+language affects the model's existing capabilities. We evaluate 
+the models on ordinary Python HumanEval \citep{chen2021humaneval}, 
+AIME 2024/2025 \citep{aime2024,aime2025}, and GPQA Diamond 
+\citep{rein2024gpqa}, which are benchmarks that measure 
+programming, mathematical reasoning, and question-answering performance respectively.
+
+For these evaluations, LoRA receives a clean prompt with its adapter active, while persistent ICL retains its synthetic-language examples in context. We compare both approaches with the original base model to measure whether adapting to the new language changes performance on these tasks.
+
+% Replace the existing Results section, up to but not including Conclusion,
+% with this file. Add results_appendix.tex within the existing Appendix.
+% Uses booktabs and tabularx, which are already loaded in your preamble.
+% The existing accuracy_trends_no_aime.png figure in Conclusion is unaffected.
+
+\section{Results}
+\label{sec:results}
+
+We report results pooled over three random seeds (each condition uses the same
+586 benchmark prompts per seed, for 1,758 evaluations per condition and 12,306
+evaluations in total). Table~\ref{tab:results-summary}
+compares strict scoring with permissive scoring, which accepts additional
+answer formats and repairs missing function-definition keywords.
+Permissive scores measure recoverable solutions; strict scores retain the
+original evaluation rules. All percentages include invalid outputs in
+the denominator. Table~\ref{tab:lora-humaneval-failures} first summarizes
+why LoRA outputs fail strict scoring; the rest of this section quantifies
+what permissive scoring changes.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{LoRA output failures under the original scoring, pooled over
+three seeds. Each condition contains $492$ tasks ($164$ per seed); the
+total spans $2{,}952$ outputs. Counts use the final scored attempt.
+Missing entry points here are responses whose reasoning never closed,
+so no submission could be located. These categories cover missing
+entry points and parse errors, not all solutions that fail the tests.}
+\label{tab:lora-humaneval-failures}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Synthetic} & \multicolumn{3}{c}{Python} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Examples ($N$) & 16 & 64 & 256 & 16 & 64 & 256 & Total \\
+\midrule
+\textbf{Missing entry point} & \textbf{177} & \textbf{476} & \textbf{373}
+& \textbf{107} & \textbf{173} & \textbf{80} & \textbf{1{,}386} \\
+\midrule
+\textbf{Parse errors} & \textbf{284} & \textbf{11} & \textbf{46}
+& \textbf{362} & \textbf{286} & \textbf{361} & \textbf{1{,}350} \\
+\quad Missing definition keyword in header & 0 & 0 & 0 & 269 & 2 & 0 & 271 \\
+\quad Repeated in-keyword & 17 & 0 & 0 & 7 & 0 & 0 & 24 \\
+\midrule
+\textbf{Total rejected} & \textbf{461} & \textbf{487} & \textbf{419}
+& \textbf{469} & \textbf{459} & \textbf{441} & \textbf{2{,}736} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Accuracy (\%) under \textbf{strict / permissive} scoring
+(pooled over three seeds). HumanEval entries are pass@1. Each cell pools
+$3\times$ the benchmark size shown in the column heading; condition labels
+give the number of adaptation examples.
+Appendix Tables~\ref{tab:generous-all-correct}
+and~\ref{tab:generous-all-valid} provide exact counts with Wilson 95\%
+intervals, and the per-seed tables show the spread across seeds.}
+\label{tab:results-summary}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Condition & \shortstack{Synthetic\\HumanEval\\($n=492$)}
+& \shortstack{Python\\HumanEval\\($n=492$)}
+& \shortstack{AIME 2024\\($n=90$)}
+& \shortstack{AIME 2025\\($n=90$)}
+& \shortstack{GPQA Diamond\\($n=594$)} \\
+\midrule
+Base & 0.0 / 0.0 & 66.1 / 66.1 & 4.4 / 4.4 & 8.9 / 8.9 & 44.4 / 44.4 \\
+\midrule
+ICL 16 & 4.5 / 4.5 & 53.3 / 54.1 & 4.4 / 4.4 & 5.6 / 5.6 & 38.2 / 38.4 \\
+ICL 64 & 4.5 / 4.5 & 54.9 / 54.9 & 4.4 / 4.4 & 4.4 / 4.4 & 35.9 / 36.5 \\
+ICL 256 & 5.7 / 5.7 & 57.3 / 57.3 & 2.2 / 2.2 & 3.3 / 3.3 & 38.6 / 39.1 \\
+\midrule
+LoRA 16 & 2.2 / 4.3 & 1.0 / 4.9 & 4.4 / 4.4 & 2.2 / 2.2 & 35.9 / 39.2 \\
+LoRA 64 & 0.0 / 8.9 & 0.2 / 3.0 & 4.4 / 4.4 & 4.4 / 4.4 & 29.1 / 32.5 \\
+LoRA 256 & 2.6 / 10.0 & 0.0 / 0.2 & 2.2 / 2.2 & 1.1 / 1.1 & 33.3 / 35.2 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{What permissive scoring permits.} Validity and correctness are scored
+separately, so we can also report pass rates conditional on producing a valid
+output. For code, a response is valid if some extracted program parses as
+Python, defines the required entry point, and (on synthetic HumanEval) decodes
+under the seeded dialect; permissive extraction additionally accepts code
+blocks buried in prose or reasoning and restores an omitted definition keyword
+on a signature matching the required name. For GPQA and AIME, validity means a
+recoverable choice letter or integer, and permissive scoring additionally
+accepts leading choice letters, looser answer statements such as ``the answer
+is (B)'', leading standalone integers, and bare final-line answers. Recovery
+is strictly additive: originally valid responses keep their scores, rules
+operate only on previously invalid responses, and a recognized but malformed
+code candidate blocks fallback rather than triggering another candidate.
+
+\textbf{How conditional pass rates change.} Permissive parsing raises the
+number of valid outputs far more than it raises the fraction of valid outputs
+that are correct. On synthetic HumanEval, LoRA~64's conditional pass rate
+falls from $0\%$ of $5$ strictly valid outputs to $14.2\%$ of $309$ permissively
+valid outputs, and LoRA~16 falls from $35.5\%$ of $31$ to $18.1\%$ of $116$;
+the newly recovered programs pass tests at a lower rate than the strictly
+well-formed ones. ICL's conditional rates barely move (for example, ICL~256
+synthetic goes from $14.1\%$ of $198$ to $13.9\%$ of $201$), because ICL
+outputs were already well-formed. On Python HumanEval the same pattern holds
+(LoRA~16: $21.7\%$ of $23$ versus $16.9\%$ of $142$), and on GPQA and AIME the
+conditional rates are essentially unchanged ($\pm 2$ points), since the
+recovered short answers are simply additional reads of the same choice or
+integer. Consequently, unconditional pass rates rise for LoRA while
+conditional pass rates fall slightly, and the two scoring views should be
+read together.
+
+\subsection{Learning the Synthetic Language}
+
+Under strict scoring, ICL outperforms LoRA at every example count, while the
+base model solves no synthetic HumanEval problems. Under permissive scoring,
+LoRA improves from $4.3\%$ at $N=16$ to $8.9\%$ at $N=64$ and $10.0\%$ at
+$N=256$, whereas ICL stays between $4.5\%$ and $5.7\%$ at all sizes. LoRA
+therefore exceeds ICL at every size under permissive scoring, and paired
+McNemar tests on identical (seed, task) pairs confirm that the LoRA advantage
+is significant at $N=64$ ($34$ gains versus $12$ losses, $p<0.01$) and
+$N=256$ ($41$ versus $20$, $p<0.05$); at $N=16$ the discordant counts are
+too small for a clear separation ($17$ versus $18$, $p=1.0$). Even so, the
+best condition solves just $49$ of $492$ pooled problems, so neither method
+learns the new language well in absolute terms.
+
+\subsection{Interference with Existing Capabilities}
+
+Both methods reduce ordinary Python performance relative to the base model's
+$66.1\%$ pass@1. ICL retains substantially more performance, scoring
+$53.3$--$57.3\%$ under permissive scoring. LoRA scores at most $1.0\%$ under
+strict scoring and reaches $4.9\%$, $3.0\%$, and $0.2\%$ under permissive
+scoring as $N$ increases. Every ICL-versus-LoRA comparison at matched $N$ is
+highly significant under McNemar's test (all $p<0.001$); the ICL~256 versus
+LoRA~256 discordant split is $0$ gains versus $281$ losses for LoRA, meaning
+that not a single pooled task is solved by LoRA~256 but missed by ICL~256.
+
+On GPQA Diamond, permissive accuracy is $36.5$--$39.1\%$ for ICL and
+$32.5$--$39.2\%$ for LoRA, compared with $44.4\%$ for the base model. Both
+adaptation methods fall significantly below base at every size (McNemar
+$p<0.05$ in all six comparisons), but ICL and LoRA are statistically
+indistinguishable from each other at matched $N$ (all $p>0.1$). AIME scores
+remain low, with at most eight correct answers out of $90$ pooled per year,
+limiting comparisons of mathematical reasoning. These performance decreases
+alone do not establish that underlying capabilities have been forgotten.
+
+\subsection{Output Errors and Permissive Recovery}
+
+Across the eighteen pooled LoRA HumanEval evaluations, $2{,}736$ of $2{,}952$
+outputs were rejected for a missing entry point ($1{,}386$, all from
+responses whose reasoning never closed) or a parse error ($1{,}350$).
+Recurring causes include omitted definition keywords ($271$ parse errors
+begin with a bare signature) and repetitive degeneration, such as the
+seed's in-keyword repeated three or more times ($24$ outputs).
+
+Permissive scoring recovers $1{,}315$ additional valid outputs and $187$
+correct answers across all conditions: $175$ from LoRA, $12$ from ICL, and
+none from the base model. Code extraction recovers $104$ correct solutions,
+inserting definition keywords recovers $24$, and alternative answer formats
+recover $59$ (Table~\ref{tab:generous-parser-recovery}). Code repair changes
+the generated program, whereas extraction selects content already present.
+These recoveries help explain LoRA's low strict scores but do not make the
+original responses compliant with strict scoring.
+
+\subsection{Reasoning Trace Comparison on Synthetic HumanEval}
+% Seed 0 synthetic HumanEval reasoning-style excerpts. Requires no LaTeX packages beyond standard.
+% Excerpts are verbatim from runs/full-keywords-v4-reviewed-gpu-v2/splits (seed 0 rows),
+% lightly truncated. The keyword map for these tasks: def->zot, return->lukes, if->fu,
+% for->diw, in->nu, while->panuf, else->buvi, and->roc.
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Reasoning-style excerpts on synthetic HumanEval (seed~0; each seed uses a different pseudoword mapping). Each row shows how a condition moves between ordinary Python and the synthetic dialect while solving the noted task. The seed-0 dialect maps \texttt{def}$\to$\texttt{zot},
+\texttt{return}$\to$\texttt{lukes}, \texttt{if}$\to$\texttt{fu}, \texttt{for}$\to$\texttt{diw},
+\texttt{in}$\to$\texttt{nu}, \texttt{while}$\to$\texttt{panuf}, \texttt{else}$\to$\texttt{buvi},
+\texttt{and}$\to$\texttt{roc}. Excerpts are verbatim model output, lightly truncated.}
+\label{tab:synthetic-reasoning-styles}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.79\textwidth}@{}}
+\hline
+Condition & Excerpt (task, phase) \\
+\hline
+Base & \emph{Reasoning in English about the map, then meta-confusion; never writes dialect code:} \\
+\textbf{Task 0} & \emph{``Replace specific Python keywords with their short pseudo-words (e.g., \texttt{and} -> \texttt{roc}, \texttt{def} -> \texttt{zot}, \texttt{return} -> \texttt{lukes}). \ldots Wait, the prompt says \texttt{def} -> \texttt{zot}. In the provided code snippet: \texttt{zot has\_close\_elements}. Wait, looking at the input provided by the user \ldots This is confusing. Usually, \texttt{def} is the keyword.''} \\[2pt]
+ & \emph{Final retry mixes dialect and Python inconsistently (\texttt{roc} used as a variable, \texttt{return lukes} broken):} \\
+ & \texttt{roc: bool = False} \\
+ & \texttt{while i < len(numbers):} \\
+ & \texttt{\quad roc = True} \\
+ & \texttt{\quad if abs(numbers[i] - numbers[j]) <= threshold: roc = False; break} \\
+ & \texttt{\quad \ldots} \\
+ & \texttt{return lukes} \\
+\hline
+ICL 64 & \emph{Quotes the keyword map in English reasoning, distinguishes builtins from mapped keywords, then a minimal dialect program:} \\
+\textbf{Task 53} & \emph{``Use mapped keywords throughout (e.g., \texttt{add} -> \texttt{luke}, \texttt{return} -> \texttt{lukes}, \texttt{def} -> \texttt{zot}).''} \\[2pt]
+ & \texttt{zot add(x: int, y: int):} \\
+ & \texttt{\quad lukes (x + y)} \\
+\hline
+LoRA 64 & \emph{No reasoning at all --- emits dialect code immediately (This issue applies across all tasks, The LoRA taught the model to stop reasoning):} \\
+\textbf{Task 0-163} & \\
+\hline
+LoRA 256 & \emph{English algorithmic reasoning with worked examples, then dialect code; no degeneration:} \\
+\textbf{Task 114} & \emph{``I need to complete the \texttt{minSubArraySum} function \ldots Let me trace through an example: \texttt{nums = [2, 3, 4, 1, 2, 4]} \ldots i = 3, nums[3] = 1: min\_ending\_here = min(4 + 1, 1) = 1.''} \\[2pt]
+ & \texttt{zot minSubArraySum(nums):} \\
+ & \texttt{\quad min\_so\_far = float('inf')} \\
+ & \texttt{\quad min\_ending\_here = 0} \\
+ & \texttt{\quad diw i nu range(0, len(nums)):} \\
+ & \texttt{\quad\quad min\_ending\_here = min(min\_ending\_here + nums[i], nums[i])} \\
+ & \texttt{\quad\quad min\_so\_far = min(min\_so\_far, min\_ending\_here)} \\
+ & \texttt{\quad lukes min\_so\_far} \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+
+\section{Conclusion}
+
+Pooling three seeds confirms the qualitative trade-off from our preliminary
+results and sharpens it with significance tests. LoRA had a much larger
+impact on the model's ability to answer questions unrelated to the synthetic
+language. On GPQA (Figure~\ref{fig:accuracy_trends}), both adaptation
+methods score significantly below the base model at every size, but ICL and
+LoRA are statistically indistinguishable from each other at matched $N$
+(all McNemar $p>0.1$). LoRA's GPQA accuracy is non-monotonic in $N$, and the
+questions answered at $N=16$ differ considerably from those answered at
+$N=256$: of the $233$ pooled LoRA-16 GPQA solves, only $115$ are shared with
+the $209$ LoRA-256 solves, with $118$ and $94$ unique solves respectively.
+These differences suggest that LoRA substantially changes the model's
+behavior on previously learned tasks, potentially indicating forgetting.
+
+The synthetic HumanEval pass rates illustrate the other side of the
+trade-off. Under permissive scoring, LoRA outperforms ICL at every size,
+with the gap significant at $N=64$ ($p<0.01$) and $N=256$ ($p<0.05$).
+However, it is important to consider the scale of the y-axis in the
+synthetic HumanEval graph in Figure~\ref{fig:accuracy_trends}. Pass rates
+range from approximately $4\%$ to $10\%$, indicating that neither approach
+learns the new language particularly well, although both outperform the
+base model's pass rate of $0\%$. Additionally, LoRA shows a clear upward
+trend, suggesting that increasing the number of training examples may lead
+to further improvements.
+
+Standard Python performance also illustrates this trade-off. While both ICL
+and LoRA perform worse than the base model, ICL exhibits substantially less
+degradation, and every ICL-versus-LoRA comparison at matched $N$ is
+significant at $p<0.001$. Furthermore, LoRA performance on standard Python
+decreases as the number of training examples increases. This suggests that
+learning the synthetic language through LoRA may come at the expense of the
+model's existing ability to generate standard Python code.
+
+For our next steps, we plan to experiment with different LoRA
+ranks and learning rates to understand whether there are more optimal
+hyperparameters that we missed.
+We also aim to visualize training and validation loss
+and conduct a hyperparameter sweep to better understand
+how LoRA performance varies across these configurations.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{accuracy_trends_no_aime.png}
+    \caption{Comparison across LoRA and persistent ICL 
+across only Python and GPQA benchmarks}
+    \label{fig:accuracy_trends}
+\end{figure}
+
+
+
+
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\section{Appendix}
+\subsection{Hyperparameter Selection}
+
+We selected a LoRA rank of $r=8$ initially to limit the number of
+trainable parameters during adaptation. We set the scaling
+parameter to $\alpha=16$, following the recommendation of
+\citet{biderman2024lora} to use $\alpha=2r$. 
+
+We use a learning rate of $10^{-4}$, which falls within
+the range recommended by \citet{biderman2024lora}  for
+LoRA fine-tuning. Table~\ref{tab:hyperparameters}
+summarizes the hyperparameters used in our experiments
+and their respective justifications.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hyperparameters used for LoRA and justification}
+\label{tab:hyperparameters}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} &
+\textbf{Justification} \\
+\midrule
+
+LoRA rank ($r$) & 8 &
+We plan to conduct a hyperparameter sweep over LoRA ranks
+$r \in \{8, 16, 32\}$ to evaluate the effect of adapter capacity
+on learning and retention. For now we are using $r$ = 8 due to compute restraints.\\
+
+LoRA alpha ($\alpha$) & 16 &
+Follows $\alpha=2r$ as recommended by
+Biderman et al. (2024). \\
+
+Learning rate & $10^{-4}$ &
+Within the range recommended by
+Biderman et al. (2024). \\
+
+Training epochs & 3 &
+Computational constraints.\\
+
+Reasoning budget & 2048 &
+Limits reasoning generation length and prevents infinite loops. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% Insert within the existing Appendix, after Hyperparameter Selection.
+% All counts and recovery gains are preserved from the supplied Results.
+
+\subsection{Detailed Output Errors and Recovery}
+\label{app:output-errors}
+
+Table~\ref{tab:generous-parser-recovery}
+describes the permissive rules and their incremental recoveries across
+all evaluated conditions. LoRA output failures under the original scoring
+are reported in Table~\ref{tab:lora-humaneval-failures} in the Results
+section.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Additional outputs recovered by permissive scoring, pooled over
+three seeds. Each rule operates only on previously invalid responses, so
+counts are incremental and can be summed. ``Correct'' means that the extracted
+or repaired output passes the benchmark's scoring.}
+\label{tab:generous-parser-recovery}
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}rrX@{}}
+\toprule
+Rule & Valid & Correct & Accepted output \\
+\midrule
+Extract code block & 803 & 104 & Last fenced or plain code block containing
+the required signature, including code surrounded by prose, Markdown, or
+reasoning. Strict scoring uses only the final fenced block after reasoning. \\
+\addlinespace[3pt]
+Insert definition keyword & 305 & 24 & A bare \texttt{name(args):} header
+matching the required entry point. The missing definition keyword is
+inserted before parsing. \\
+\addlinespace[3pt]
+Leading option letter & 121 & 41 & A leading GPQA choice letter, optionally
+parenthesized, with no competing option or reconsideration language. \\
+\addlinespace[3pt]
+Marked answer line & 59 & 18 & A looser answer statement, such as ``the
+answer is (B)'' or ``correct choice: C'', including before the final line. \\
+\addlinespace[3pt]
+Leading integer & 15 & 0 & A standalone integer on the first line of an
+AIME response, with no reconsideration. \\
+\addlinespace[3pt]
+Final standalone answer & 12 & 0 & A bare answer token occupying the entire
+final line, without a marker. \\
+\midrule
+\textbf{Total} & \textbf{1{,}315} & \textbf{187} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsection{Complete Counts by Benchmark}
+\label{app:complete-counts}
+
+The following tables retain the pooled counts and recovery gains in a
+compact form. Each cell is the permissive count pooled over three seeds,
+followed by its increase over strict scoring; subtract the increase to
+obtain the strict count. Divide either count by the corresponding column
+total to obtain its rate. Pooled counts combine learning and retention
+tasks and are included for bookkeeping, rather than as a single measure
+of adaptation quality.
+
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Correct answers under permissive scoring, pooled over three seeds.
+Cells show \textbf{count (+gain over strict scoring)}. Denominators are
+listed in the column headings.}
+\label{tab:generous-all-correct}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & \shortstack{Synthetic\\HumanEval\\($n=492$)}
+& \shortstack{Python\\HumanEval\\($n=492$)}
+& \shortstack{AIME\\2024\\($n=90$)}
+& \shortstack{AIME\\2025\\($n=90$)}
+& \shortstack{GPQA\\Diamond\\($n=594$)}
+& \shortstack{Pooled\\($n=1{,}758$)} \\
+\midrule
+Base & 0 (+0) & 325 (+0) & 4 (+0) & 8 (+0) & 264 (+0) & 601 (+0) \\
+\midrule
+ICL 16 & 22 (+0) & 266 (+4) & 4 (+0) & 5 (+0) & 228 (+1) & 525 (+5) \\
+ICL 64 & 22 (+0) & 270 (+0) & 4 (+0) & 4 (+0) & 217 (+4) & 517 (+4) \\
+ICL 256 & 28 (+0) & 282 (+0) & 2 (+0) & 3 (+0) & 232 (+3) & 547 (+3) \\
+\midrule
+LoRA 16 & 21 (+10) & 24 (+19) & 4 (+0) & 2 (+0) & 233 (+20) & 284 (+49) \\
+LoRA 64 & 44 (+44) & 15 (+14) & 4 (+0) & 4 (+0) & 193 (+20) & 260 (+78) \\
+LoRA 256 & 49 (+36) & 1 (+1) & 2 (+0) & 1 (+0) & 209 (+11) & 262 (+48) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\caption{Valid outputs under permissive scoring, pooled over three seeds.
+Cells show \textbf{count (+gain over strict scoring)}. Denominators are
+listed in the column headings.}
+\label{tab:generous-all-valid}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & \shortstack{Synthetic\\HumanEval\\($n=492$)}
+& \shortstack{Python\\HumanEval\\($n=492$)}
+& \shortstack{AIME\\2024\\($n=90$)}
+& \shortstack{AIME\\2025\\($n=90$)}
+& \shortstack{GPQA\\Diamond\\($n=594$)}
+& \shortstack{Pooled\\($n=1{,}758$)} \\
+\midrule
+Base & 72 (+35) & 481 (+24) & 73 (+0) & 81 (+0) & 594 (+0) & 1{,}301 (+59) \\
+\midrule
+ICL 16 & 154 (+3) & 466 (+15) & 81 (+0) & 81 (+0) & 592 (+2) & 1{,}374 (+20) \\
+ICL 64 & 167 (+2) & 476 (+11) & 81 (+0) & 77 (+1) & 591 (+9) & 1{,}392 (+23) \\
+ICL 256 & 201 (+3) & 478 (+8) & 81 (+1) & 81 (+0) & 592 (+11) & 1{,}433 (+23) \\
+\midrule
+LoRA 16 & 116 (+85) & 142 (+119) & 44 (+6) & 41 (+8) & 558 (+58) & 901 (+276) \\
+LoRA 64 & 309 (+304) & 179 (+146) & 33 (+4) & 30 (+4) & 527 (+52) & 1{,}078 (+510) \\
+LoRA 256 & 316 (+243) & 161 (+110) & 41 (+12) & 36 (+3) & 547 (+36) & 1{,}101 (+404) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Code Reproducibility}
+
+The source code for our experiments is available at
+\url{https://github.com/KG2468/ICLvsLoRA}.
+
+
+
+
+
+\end{document}

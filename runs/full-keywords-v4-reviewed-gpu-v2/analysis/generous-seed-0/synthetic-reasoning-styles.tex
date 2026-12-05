@@ -1,0 +1,56 @@
+% Seed 0 synthetic HumanEval reasoning-style excerpts. Requires no LaTeX packages beyond standard.
+% Excerpts are verbatim from runs/full-keywords-v4-reviewed-gpu-v2/splits (seed 0 rows),
+% lightly truncated. The keyword map for these tasks: def->zot, return->lukes, if->fu,
+% for->diw, in->nu, while->panuf, else->buvi, and->roc.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Reasoning-style excerpts on synthetic HumanEval (seed~0). Each row shows how a
+condition moves between ordinary Python and the synthetic dialect while solving
+\texttt{HumanEval/0} (or the noted task). The dialect maps \texttt{def}$\to$\texttt{zot},
+\texttt{return}$\to$\texttt{lukes}, \texttt{if}$\to$\texttt{fu}, \texttt{for}$\to$\texttt{diw},
+\texttt{in}$\to$\texttt{nu}, \texttt{while}$\to$\texttt{panuf}, \texttt{else}$\to$\texttt{buvi},
+\texttt{and}$\to$\texttt{roc}. Excerpts are verbatim model output, lightly truncated.}
+\label{tab:synthetic-reasoning-styles}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.79\textwidth}@{}}
+\hline
+Condition & Excerpt (task, phase) \\
+\hline
+Base & \emph{Reasoning in English about the map, then meta-confusion; never writes dialect code:} \\
+\texttt{HumanEval/0} & \emph{``Replace specific Python keywords with their short pseudo-words (e.g., \texttt{and} -> \texttt{roc}, \texttt{def} -> \texttt{zot}, \texttt{return} -> \texttt{lukes}). \ldots Wait, the prompt says \texttt{def} -> \texttt{zot}. In the provided code snippet: \texttt{zot has\_close\_elements}. Wait, looking at the input provided by the user \ldots This is confusing. Usually, \texttt{def} is the keyword.''} \\[2pt]
+ & \emph{Final retry mixes dialect and Python inconsistently (\texttt{roc} used as a variable, \texttt{return lukes} broken):} \\
+ & \texttt{roc: bool = False} \\
+ & \texttt{while i < len(numbers):} \\
+ & \texttt{\quad roc = True} \\
+ & \texttt{\quad if abs(numbers[i] - numbers[j]) <= threshold: roc = False; break} \\
+ & \texttt{\quad \ldots} \\
+ & \texttt{return lukes} \\
+\hline
+ICL 64 & \emph{Quotes the keyword map in English reasoning, distinguishes builtins from mapped keywords, then a minimal dialect program:} \\
+\texttt{HumanEval/53} & \emph{``Use mapped keywords throughout (e.g., \texttt{add} -> \texttt{luke}, \texttt{return} -> \texttt{lukes}, \texttt{def} -> \texttt{zot}).''} \\[2pt]
+ & \texttt{zot add(x: int, y: int):} \\
+ & \texttt{\quad lukes (x + y)} \\
+\hline
+LoRA 64 & \emph{No reasoning at all --- emits dialect code immediately (164/164 traces start with code; median output 174 chars):} \\
+\texttt{HumanEval/0} & \texttt{zot has\_close\_elements(numbers: List[float], threshold: float) -> bool:} \\
+ & \texttt{\quad diw i nu range(len(numbers)):} \\
+ & \texttt{\quad\quad diw j nu range(i + 1, len(numbers)):} \\
+ & \texttt{\quad\quad\quad fu abs(numbers[j] - numbers[j - 1]) < threshold:} \\
+ & \texttt{\quad\quad\quad\quad lukes True} \\
+ & \texttt{\quad\quad\quad buvi: lukes False} \\
+ & \texttt{\quad lukes False} \\
+\hline
+LoRA 256 & \emph{English algorithmic reasoning with worked examples, then dialect code; no degeneration (0/164):} \\
+\texttt{HumanEval/114} & \emph{``I need to complete the \texttt{minSubArraySum} function \ldots Let me trace through an example: \texttt{nums = [2, 3, 4, 1, 2, 4]} \ldots i = 3, nums[3] = 1: min\_ending\_here = min(4 + 1, 1) = 1.''} \\[2pt]
+ & \texttt{zot minSubArraySum(nums):} \\
+ & \texttt{\quad min\_so\_far = float('inf')} \\
+ & \texttt{\quad min\_ending\_here = 0} \\
+ & \texttt{\quad diw i nu range(0, len(nums)):} \\
+ & \texttt{\quad\quad min\_ending\_here = min(min\_ending\_here + nums[i], nums[i])} \\
+ & \texttt{\quad\quad min\_so\_far = min(min\_so\_far, min\_ending\_here)} \\
+ & \texttt{\quad lukes min\_so\_far} \\
+\hline
+\end{tabular}
+\end{table}
