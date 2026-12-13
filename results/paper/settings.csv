@@ -1,0 +1,6 @@
+setting,value
+Adapter,Rank 8 / alpha 16 / final 16 layers
+Learning rate,1e-4 at all sizes / follow-up 5e-5 for 256
+Training,Adam / batch 1 / three epochs / one epoch in follow-up
+Sampling,Temperature 0.6 / top p 0.95 / top k 20
+Token limits,2048 initial / 750 code-only follow-up
