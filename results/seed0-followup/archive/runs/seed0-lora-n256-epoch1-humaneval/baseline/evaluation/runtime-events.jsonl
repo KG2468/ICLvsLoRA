@@ -1,0 +1,2 @@
+{"action": "paused task dispatch on low battery", "battery_percent": 10, "battery_state": "discharging", "committed_rows": 252, "utc": "2026-12-12T21:37:16.729239+00:00"}
+{"action": "resumed task dispatch after power recovery", "battery_percent": 10, "battery_state": "charging", "committed_rows": 254, "utc": "2026-12-12T21:37:36.893947+00:00"}

@@ -1,0 +1,14 @@
+{
+  "trial": "r8-a16-lr5e-5",
+  "rank": 8,
+  "alpha": 16,
+  "learning_rate": 5e-05,
+  "best_validation_loss": 0.7172532081604004,
+  "best_step": 256,
+  "epoch1_loss": 0.7172532081604004,
+  "epoch2_loss": 0.7435058355331421,
+  "final_validation_loss": 0.7995365858078003,
+  "best_checkpoint": "runs/seed0-lora-low-lr/r8-a16-lr5e-5/best",
+  "final_checkpoint": "runs/seed0-lora-low-lr/r8-a16-lr5e-5/final",
+  "best_sha256": "b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1"
+}

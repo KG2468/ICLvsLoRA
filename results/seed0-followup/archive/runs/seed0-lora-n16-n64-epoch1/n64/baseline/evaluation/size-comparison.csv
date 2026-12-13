@@ -1,0 +1,3 @@
+benchmark,seed,rank,alpha,learning_rate,epochs,small_n,small_n_passed,small_n_pass_at_1,comparison_n,comparison_passed,comparison_pass_at_1,tasks_per_size
+humaneval_synthetic,0,8,16,0.0001,1,64,0,0.0,256,7,0.042682926829268296,164
+humaneval_python,0,8,16,0.0001,1,64,0,0.0,256,0,0.0,164

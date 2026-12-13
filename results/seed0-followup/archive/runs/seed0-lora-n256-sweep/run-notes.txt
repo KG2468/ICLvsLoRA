@@ -1,0 +1,58 @@
+Seed-0 LoRA sweep on synthetic MBPP
+
+The checkout was fast-forwarded to GitHub main at
+2599985379d8b5ab405f0cbbd5dafa27baf40dc0. The FP16 conversion of
+Qwen/Qwen3.5-2B, its model config, tokenizer files and chat template match
+all five SHA-256 values in the archived seed-0 model manifest.
+
+The files in inputs contain the original 256 training and 16 held-out
+validation conversations, their ordered task IDs and the seed-0 keyword
+map. The runner checks each conversation against the repo's prompt builder
+and uses its SupervisedDataset with thinking disabled. Its last 16 layers
+are layers 8 through 23. The 124 LoRA target modules match the archived
+seed-0 adapter. Each trial uses batch size 1, Adam, a constant learning
+rate, gradient checkpointing, zero adapter dropout and FP32 adapter weights
+on the FP16 base. The MLX LoRA scale is alpha divided by rank.
+
+The sweep uses the exact prompt-masked loss from the locked MLX-LM trainer.
+Its inclusive mask scores the assistant text, EOS and one post-EOS padding
+target per example. One epoch scores 16,629 targets. Each validation
+measurement scores 1,295 targets, with the loss averaged across targets.
+After the loss convention was clarified, the baseline restarted from the
+base model. All four reported trials use this convention.
+
+The full config specifies three epochs. Each sweep trial runs one epoch,
+or 256 optimizer updates, using the settings in configs. The loss logs
+record every update. Validation uses the archived initial validation order
+at 0, 64, 128, 192 and 256 completed updates. Validation preserves the
+training sampler's random state. Each best directory holds the trained
+checkpoint with the lowest measured validation loss. An exact tie selects
+the earlier trained checkpoint. Each final directory holds update 256.
+
+The available GPU was a 48 GB Apple M4 Max. Training used MLX 0.32.4 and
+MLX-LM 0.32.2 on Metal. To shorten submitted command buffers, the sweep set
+MLX_MAX_OPS_PER_BUFFER=12 and MLX_MAX_MB_PER_BUFFER=128. Each backend.json
+records the device details, trainable parameter count and target modules.
+
+The runner starts a fresh process to load saved adapters onto the FP16
+base and remeasure held-out loss. The baseline final adapter must pass
+this check before the rank-16 trials start. Each reload.json records the
+checkpoint step, SHA-256 digest, original loss and reloaded loss.
+
+A power interruption occurred after the lower-alpha trial's 37th update.
+The baseline and higher-rank adapters had already completed and passed
+their reload checks. Both were reverified after power returned. Lower-alpha
+restarted from seed 0 and the original base model to restore the full Adam
+trajectory. The resumed run used the same Metal settings on AC power with
+idle sleep inhibited. recovery.json records the original checkpoint order.
+
+The ZIP paths are relative to the repository root. With the locked
+environment and the FP16 base present, the run entry point on this Mac is
+
+    .venv/bin/python scripts/seed0_lora_sweep.py run --backend metal
+
+The command reuses completed trials in the output directory. For a fresh
+replication, add --out runs/seed0-lora-replication.
+
+Use an adapter directory (best or final) as the adapter_path argument to
+mlx_lm.load. It contains both adapter_config.json and adapters.safetensors.

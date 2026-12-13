@@ -1,0 +1,128 @@
+{
+  "git_commit": "2599985379d8b5ab405f0cbbd5dafa27baf40dc0",
+  "configuration": {
+    "model": {
+      "source": "Qwen/Qwen3.5-2B",
+      "revision": "main",
+      "directory": "models/qwen3.5-2b",
+      "precision": "fp16"
+    },
+    "experiment": {
+      "name": "seed0-n64-epoch1-baseline-humaneval",
+      "data_dir": "runs/seed0-lora-n16-n64-epoch1/n64/baseline/evaluation/inputs",
+      "output_dir": "runs",
+      "sizes": [
+        64
+      ],
+      "seeds": [
+        0
+      ],
+      "benchmarks": [
+        "humaneval_synthetic",
+        "humaneval_python"
+      ]
+    },
+    "training": {
+      "rank": 8,
+      "alpha": 16,
+      "num_layers": 16,
+      "batch_size": 1,
+      "epochs": 1,
+      "learning_rate": 0.0001,
+      "max_seq_length": 8192,
+      "grad_checkpoint": true,
+      "validation_examples": 16
+    },
+    "generation": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_tokens": 2048,
+      "max_context": 131072,
+      "prefill_step_size": 512,
+      "enable_thinking": false,
+      "prefix_cache": true,
+      "max_workers": 2
+    },
+    "evaluation": {
+      "limit": 0,
+      "timeout": 10,
+      "sandbox": "macos"
+    }
+  },
+  "checkpoint": {
+    "trial": "baseline",
+    "n": 64,
+    "seed": 0,
+    "epoch": 1,
+    "step": 64,
+    "rank": 8,
+    "alpha": 16,
+    "learning_rate": 0.0001,
+    "checkpoint": "runs/seed0-lora-n16-n64-epoch1/n64/baseline/final",
+    "adapter_sha256": "0b9d6d0066a1c3a6fbbc301bd0453e5b8c4782a12eb945f838fcfa1e1d0c172d",
+    "validation_loss": 0.9876083731651306
+  },
+  "backend": "metal",
+  "device": {
+    "device_name": "Apple M4 Max",
+    "max_recommended_working_set_size": 38654705664,
+    "memory_size": 51539607552,
+    "architecture": "applegpu_g16s",
+    "max_buffer_length": 28991029248,
+    "resource_limit": 499000
+  },
+  "training_config": "runs/seed0-lora-n16-n64-epoch1/n64/baseline.json",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "datasets": "4.8.5",
+    "numpy": "2.5.5"
+  },
+  "base_and_tokenizer_sha256": {
+    "model.safetensors": "e1040b61981daf131db2e033688957eb080c11b62b9ee8e64af0850ff61f9986",
+    "config.json": "645848b5fc849a9f9c58c377edba49732a3bfafa015fe7086285e9508995d094",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "implementation_sha256": {
+    "__init__.py": "4e2a1af1279b9ff2a7cc3abcfe918459c72e0ee2a5646a27a7d83be62246cd17",
+    "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "backend.py": "2d9029b8e3ce2a137689d69c812dd640bf6c197a2908562690b50473501aa084",
+    "cli.py": "23ed7e7fd6186e1598447d9bab5dcfcf24fcc2f49386ccb2d5ff94425f7cab7f",
+    "config.py": "ccedbd097bc96b8cb72254d7ec527a40ae1114d96533af8f5672e704a6a801f9",
+    "data.py": "a01a27810c60b900947b0150d1f220c7f4376bd43d58941a43bcfd8e1442506f",
+    "experiment.py": "b377344d1221a41e4896482c51bf57b532393c30e7e24f919537b37b5f7237c4",
+    "gpu.py": "01ab5bb1a00b77ee87b0422d7ee5ad9beb02ee15607fabc7cacebf4ccf801fbb",
+    "language.py": "3d45f2acf81c664f4638cbacdee6453505d78f726a7e75a8fce8164996478614",
+    "linux_jail.py": "0a5bf204a6d5ea2ecf60b1449bbb3a6b4b93f0b7bc1a028bff7e785a72e0fb58",
+    "prompts.py": "2cfce90eeaa03ff8f72f991edf60000c4c55e138f306079ed875cb440ce894c8",
+    "report.py": "72d5fc00d501be9c60d640f83d1bc045636802661946a6892ffea8738a126ba7",
+    "scoring.py": "329298411a742a92aec796beb2e3c8ff6e84883a513cbc1c49ca4b47c74eaa26",
+    "training.py": "3f962638317d22e52ae94b6cf27ef0e84b181efc2769c99b5dcbf2c0289760f5"
+  },
+  "metal_command_buffer_limits": {
+    "MLX_MAX_OPS_PER_BUFFER": "12",
+    "MLX_MAX_MB_PER_BUFFER": "128"
+  },
+  "generation_workers": 2,
+  "decode_block_size": 1,
+  "first_turn_thinking": true,
+  "length_limited_final_tokens": 750,
+  "scorer": "final_project.experiment.group_task and score_with_followup with macOS sandbox-exec",
+  "runner_sha256": "98d78b8731f486d1a15b4a3ca3bc78e020124baf10fcb21dbaaeb2656d942bb0",
+  "input_verification": {
+    "humaneval_sha256": "7398be0156c6fad01cfb1a68fd4fecc0e66a47a15b4480f5ce3dc3e4783356c5",
+    "archived_small_n_sha256": {
+      "humaneval_synthetic": "e8a88e00bd837a3896dbb3b354e83e1bccdb47977094be7e8419ef87409f3a25",
+      "humaneval_python": "3db5afbb8bc09e4f7178ad9d8f07fcde9fd462e3492901ecb8fa7e50c53a1263"
+    },
+    "paired_n256_results_sha256": "f67c729bb6146846bd3c45b2fef7cb0746534cdd13a141dc9c2a134be2e79f7a",
+    "matched_prompts": 328,
+    "matched_generation_seeds": 328,
+    "unique_tasks": 164
+  }
+}

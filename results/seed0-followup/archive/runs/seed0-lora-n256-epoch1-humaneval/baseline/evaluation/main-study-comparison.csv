@@ -1,0 +1,9 @@
+condition,seed,n,benchmark,passed,tasks,pass_at_1
+selected LoRA,0,256,humaneval_synthetic,7,164,0.042682926829268296
+archived base,0,0,humaneval_synthetic,0,164,0.0
+archived icl,0,256,humaneval_synthetic,11,164,0.06707317073170732
+archived lora,0,256,humaneval_synthetic,9,164,0.054878048780487805
+selected LoRA,0,256,humaneval_python,0,164,0.0
+archived base,0,0,humaneval_python,111,164,0.676829268292683
+archived icl,0,256,humaneval_python,92,164,0.5609756097560976
+archived lora,0,256,humaneval_python,0,164,0.0

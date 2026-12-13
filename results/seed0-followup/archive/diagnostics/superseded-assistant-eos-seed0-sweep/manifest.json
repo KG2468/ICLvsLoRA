@@ -1,0 +1,96 @@
+{
+  "git_commit": "2599985379d8b5ab405f0cbbd5dafa27baf40dc0",
+  "source": "runs/full-keywords-v4-reviewed-gpu-v2",
+  "model": {
+    "source": "Qwen/Qwen3.5-2B",
+    "revision": "main",
+    "directory": "models/qwen3.5-2b",
+    "precision": "fp16"
+  },
+  "model_sha256": {
+    "model.safetensors": "e1040b61981daf131db2e033688957eb080c11b62b9ee8e64af0850ff61f9986",
+    "config.json": "645848b5fc849a9f9c58c377edba49732a3bfafa015fe7086285e9508995d094",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "hugging_face_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "inputs_sha256": {
+    "keyword-map.json": "256a5224995aee4fef523f930eb471b25b78d48a5aecc77040464459d245dd86",
+    "selection.json": "b380ab69e5209bbfe53778b798ddfe2029e09ed40da795c5c376333d26690435",
+    "train.jsonl": "38dfd6b182990b02c34a875a4db30ffb8e289e59347919be94806e83d21f08d2",
+    "valid.jsonl": "f7c86d9e6aca7683fea853200b698d8e9ad42dac9ad6f2befd78b8ad79b386e4"
+  },
+  "original_training": {
+    "rank": 8,
+    "alpha": 16,
+    "num_layers": 16,
+    "batch_size": 1,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "max_seq_length": 8192,
+    "grad_checkpoint": true,
+    "validation_examples": 16
+  },
+  "original_adapter_config": {
+    "adapter_path": "runs/full-keywords-v4-reviewed-gpu-v2/adapters/seed0-n256",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": null,
+    "data": "runs/full-keywords-v4-reviewed-gpu-v2/adapters/seed0-n256",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 768,
+    "learning_rate": 0.0001,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 2.0,
+      "dropout": 0.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 8192,
+    "model": "models/qwen3.5-2b/fp16",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 768,
+    "seed": 0,
+    "steps_per_eval": 768,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": -1
+  },
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "datasets": "4.8.5"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.12",
+  "platform": "macOS-15.4.1-arm64-arm-64bit",
+  "backend": "metal",
+  "metal_command_buffer_limits": {
+    "MLX_MAX_OPS_PER_BUFFER": "12",
+    "MLX_MAX_MB_PER_BUFFER": "128"
+  },
+  "loss_mask": "assistant-eos",
+  "runner_sha256": "f7522cd735f43dd84eea04ff08f7ffcf5a334a2719d21b9e3af67c25418f2f3e",
+  "loss_definition": "Token-weighted cross-entropy on assistant text and EOS. The upper bound of the locked MLX-LM mask is reduced by one to exclude its post-EOS pad.",
+  "validation_order": "All 16 archived held-out examples at every step, fixed seed-0 permutation.",
+  "checkpoint_selection": "Minimum validation loss at a positive measured update; earliest on ties."
+}

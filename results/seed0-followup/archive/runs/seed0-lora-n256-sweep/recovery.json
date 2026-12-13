@@ -1,0 +1,19 @@
+{
+  "completed_trials_at_power_interruption": [
+    "baseline",
+    "higher-rank"
+  ],
+  "interrupted_trial": "lower-alpha",
+  "last_completed_update": 37,
+  "first_post_interruption_update": 1,
+  "training_resume": "Restart interrupted trial from the original FP16 base and seed 0. Adam state was in memory.",
+  "partial_log_location_in_workspace": ".cache/interrupted-seed0-lower-alpha-through-37/loss.jsonl",
+  "baseline_reload_and_trial_start_file_mtimes_ns_before_reverification": {
+    "baseline/reload.json": 1797029140790744858,
+    "higher-rank/backend.json": 1797029142408410219,
+    "higher-rank/reload.json": 1797030690546834439,
+    "lower-alpha/backend.json": 1797030692326379281
+  },
+  "replayed_updates_checked": 37,
+  "max_abs_replay_training_loss_difference": 0.0
+}

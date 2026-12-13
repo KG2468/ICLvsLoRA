@@ -1,5 +1,7 @@
 # Measured seed-0 results
 
+The full archive includes the 12 completed training runs, their adapter checkpoints, and task-level scores for every evaluated condition. [Browse the run archive](archive/) · [Download the result bundles](https://github.com/gsankar967/ICLvsLoRA/releases/tag/seed0-results-v1)
+
 The four initial and three lower-rate N=256 trials each ran through update 768 (three epochs). The smallest held-out synthetic MBPP loss was 0.717253 at update 256 for rank 8, alpha 16 and LR 5e-5. HumanEval was run on that saved checkpoint and on the two epoch-one baseline checkpoints. Every table below uses only seed 0.
 
 | Training examples | Learning rate | Evaluated update | Checkpoint epoch | MBPP validation loss | Strict synthetic HumanEval | Ordinary Python HumanEval |

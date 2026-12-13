@@ -1,0 +1,47 @@
+{
+  "git_commit": "2599985379d8b5ab405f0cbbd5dafa27baf40dc0",
+  "reference_manifest": "runs/seed0-lora-n256-3epochs/manifest.json",
+  "reference_manifest_sha256": "4717b4d2093b3be40fbe0681c1fd62ce8258b877c71570abdf4d66b312ce2faf",
+  "trainer_sha256": "5f74ee9d203efb586cfe6ae5191dfeaf1b3825575e43b552ee04435b37f8e796",
+  "driver_sha256": "4f962a1982b49ba9866218c9e88c779412a31482778c47f6ea35da631e348b27",
+  "model": {
+    "source": "Qwen/Qwen3.5-2B",
+    "revision": "main",
+    "directory": "models/qwen3.5-2b",
+    "precision": "fp16"
+  },
+  "model_sha256": {
+    "model.safetensors": "e1040b61981daf131db2e033688957eb080c11b62b9ee8e64af0850ff61f9986",
+    "config.json": "645848b5fc849a9f9c58c377edba49732a3bfafa015fe7086285e9508995d094",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "inputs_sha256": {
+    "keyword-map.json": "256a5224995aee4fef523f930eb471b25b78d48a5aecc77040464459d245dd86",
+    "selection.json": "b380ab69e5209bbfe53778b798ddfe2029e09ed40da795c5c376333d26690435",
+    "train.jsonl": "38dfd6b182990b02c34a875a4db30ffb8e289e59347919be94806e83d21f08d2",
+    "valid.jsonl": "f7c86d9e6aca7683fea853200b698d8e9ad42dac9ad6f2befd78b8ad79b386e4"
+  },
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "datasets": "4.8.5",
+    "numpy": "2.5.5"
+  },
+  "backend": "metal",
+  "metal_command_buffer_limits": {
+    "MLX_MAX_OPS_PER_BUFFER": "12",
+    "MLX_MAX_MB_PER_BUFFER": "128"
+  },
+  "loss_definition": "Token-weighted cross-entropy using the repo's pinned trainer. It masks the prompt and scores the assistant text, EOS, and one padding target after EOS.",
+  "training_order": "Pinned MLX-LM sampler, including the initial 16-example validation shuffle before the second training permutation.",
+  "required_trials": [
+    "r8-a16-lr5e-5",
+    "r16-a32-lr5e-5"
+  ],
+  "conditional_trial": "r8-a16-lr1e-5",
+  "conditional_rule": "Run rank 8 at 1e-5 if rank 8 at 5e-5 beats the incumbent best held-out loss, reaches its earliest minimum by update 640, and the last two measured losses are above that minimum.",
+  "selection": "Lowest positive-update MBPP validation loss across all completed prior and new trials. Prefer incumbent order on ties and the earliest within a trial."
+}

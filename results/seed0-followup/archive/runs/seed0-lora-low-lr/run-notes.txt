@@ -1,0 +1,21 @@
+Seed-0 lower-learning-rate follow-up
+
+Current upstream revision 2599985379d8b5ab405f0cbbd5dafa27baf40dc0. Qwen3.5-2B FP16 with Adam, batch size 1, and the original target modules in the last 16 layers. MLX/Metal ran on the Apple M4 Max.
+
+Each new rank-8 or rank-16 run used exactly the previous same-rank configuration with a lower constant learning rate. All started from the same base. Absolute updates, cumulative target counts, MBPP splits, prompts and keyword mapping were checked against the earlier runs.
+
+All training runs used 768 updates. Validation was measured at 0 and every 64 updates on 16 fixed held-out examples. The repo averages over 1,295 scored assistant, EOS and post-EOS padding targets. The best trained checkpoint and final checkpoint were saved and reloaded for each new run.
+
+Run rank 8 at 1e-5 if rank 8 at 5e-5 beats the incumbent best held-out loss, reaches its earliest minimum by update 640, and the last two measured losses are above that minimum.
+
+The 1e-5 trial was included.
+
+Selected r8-a16-lr5e-5 at update 256 using MBPP validation loss alone. SHA-256 b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1.
+
+Metal command buffers were limited to 12 operations and 128 MB. GPU training could pause on critical battery and resume in memory. Full recovery checkpoints include Adam and MLX random state. Power events are in runtime-events.jsonl when present.
+
+The evaluation covers the same 164 official HumanEval tasks in both languages. The input file, every prompt and every per-task generation seed match the archived seed-0 condition. The main study used an M3 Max for these archived generations. The follow-up uses an M4 Max, the same two-worker decode protocol, thinking on for first turns and the stock code-only follow-up after length-limited first turns.
+
+Full-precision numeric results are in validation-losses.csv and summary.csv. The evaluation directory contains task-level output and aggregate scores when complete.
+
+HumanEval resumed after PermissionError: [Errno 1] Operation not permitted with 264 distinct results already saved. The evaluation manifest, per-task seeds, selected adapter and sandboxed scoring protocol were revalidated.

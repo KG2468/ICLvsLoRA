@@ -1,0 +1,18 @@
+{
+  "final": {
+    "step": 768,
+    "validation_loss": 0.7995365858078003,
+    "tokens": 1295,
+    "trained_tokens": 49887,
+    "sha256": "e357ec3b95f52d3a668f9bed2857414b4cd1dedba0b221902bb8bb8f546afa8f",
+    "reloaded_validation_loss": 0.7995365858078003
+  },
+  "best": {
+    "step": 256,
+    "validation_loss": 0.7172532081604004,
+    "tokens": 1295,
+    "trained_tokens": 16629,
+    "sha256": "b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1",
+    "reloaded_validation_loss": 0.7172532081604004
+  }
+}

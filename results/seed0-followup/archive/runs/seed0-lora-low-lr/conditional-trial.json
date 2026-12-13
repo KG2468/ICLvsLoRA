@@ -1,0 +1,11 @@
+{
+  "trial": "r8-a16-lr1e-5",
+  "run": true,
+  "rank8_5e5_best_step": 256,
+  "rank8_5e5_best_validation_loss": 0.7172532081604004,
+  "incumbent_best_loss": 0.728343665599823,
+  "last_two_validation_losses": [
+    0.8011621832847595,
+    0.7995365858078003
+  ]
+}

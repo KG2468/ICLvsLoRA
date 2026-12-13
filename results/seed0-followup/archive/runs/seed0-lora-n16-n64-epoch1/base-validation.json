@@ -1,0 +1,21 @@
+{
+  "model": {
+    "source": "Qwen/Qwen3.5-2B",
+    "revision": "main",
+    "directory": "models/qwen3.5-2b",
+    "precision": "fp16"
+  },
+  "device": "Apple M4 Max",
+  "by_n": {
+    "16": {
+      "initial_validation_loss": 1.982343077659607,
+      "held_out_examples": 16,
+      "scored_targets": 1295
+    },
+    "64": {
+      "initial_validation_loss": 1.982343077659607,
+      "held_out_examples": 16,
+      "scored_targets": 1295
+    }
+  }
+}

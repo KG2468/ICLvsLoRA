@@ -1,0 +1,49 @@
+{
+  "git_commit": "2599985379d8b5ab405f0cbbd5dafa27baf40dc0",
+  "seed": 0,
+  "model": {
+    "source": "Qwen/Qwen3.5-2B",
+    "revision": "main",
+    "directory": "models/qwen3.5-2b",
+    "precision": "fp16"
+  },
+  "model_sha256": {
+    "model.safetensors": "e1040b61981daf131db2e033688957eb080c11b62b9ee8e64af0850ff61f9986",
+    "config.json": "645848b5fc849a9f9c58c377edba49732a3bfafa015fe7086285e9508995d094",
+    "tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+    "tokenizer_config.json": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+  },
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.23.0",
+    "datasets": "4.8.5",
+    "numpy": "2.5.5"
+  },
+  "backend": "metal",
+  "metal_command_buffer_limits": {
+    "MLX_MAX_OPS_PER_BUFFER": "12",
+    "MLX_MAX_MB_PER_BUFFER": "128"
+  },
+  "loss_definition": "Token-weighted cross-entropy using the repo's pinned trainer. It masks the prompt and scores the assistant text, EOS, and one padding target after EOS.",
+  "reference_trainer_sha256": "6df9609272ffb420d4e2e58f4b5c304aa6b94d5ff24fd8c515a2d3ef3017eb00",
+  "source": "runs/full-keywords-v4-reviewed-gpu-v2",
+  "inputs_sha256": {
+    "16": {
+      "keyword-map.json": "256a5224995aee4fef523f930eb471b25b78d48a5aecc77040464459d245dd86",
+      "selection.json": "f176f8daea963bbc57e783fb9db5b05ba3079d6acbd17f8e8c9197247eb7b071",
+      "train.jsonl": "8fb42f42c6993f5a5c6a55ac019060b87b947fc2721c0f51b16a51222f699a62",
+      "valid.jsonl": "f7c86d9e6aca7683fea853200b698d8e9ad42dac9ad6f2befd78b8ad79b386e4"
+    },
+    "64": {
+      "keyword-map.json": "256a5224995aee4fef523f930eb471b25b78d48a5aecc77040464459d245dd86",
+      "selection.json": "cb71cc50ca36a7e26d995895dafaa1f9148711b312f99c081912f86df71f582c",
+      "train.jsonl": "882ec0f45eea03d039840695001cd4e80558c287616ac93eefa5a5e753e51b12",
+      "valid.jsonl": "f7c86d9e6aca7683fea853200b698d8e9ad42dac9ad6f2befd78b8ad79b386e4"
+    }
+  },
+  "input_selection": "Each size uses its archived ordered selection of seed-0 examples and the same 16 held-out problems. Prompt bytes come from the archived N=256 run.",
+  "initialization": "Fresh FP16 base model and seed-0 LoRA initialization for each training size",
+  "checkpoint_selection": "Final update of epoch one for each size"
+}

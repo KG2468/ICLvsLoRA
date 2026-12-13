@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-12-12T22:24:10.038716+00:00",
+  "completed_utc": "2026-12-12T22:24:12.643107+00:00",
+  "mode": "Saved generations rescored with the repository's score_with_followup and macOS sandbox-exec",
+  "new_generations": 0,
+  "git_commit_at_generation": "2599985379d8b5ab405f0cbbd5dafa27baf40dc0",
+  "results_sha256": "f67c729bb6146846bd3c45b2fef7cb0746534cdd13a141dc9c2a134be2e79f7a",
+  "adapter_sha256": "4f16e160bc8458501b2fc397bbe876614e1bb6c7b4bd95e98abf51bbe5ba91f7",
+  "tasks_sha256": "7398be0156c6fad01cfb1a68fd4fecc0e66a47a15b4480f5ce3dc3e4783356c5",
+  "grader_sha256": "329298411a742a92aec796beb2e3c8ff6e84883a513cbc1c49ca4b47c74eaa26",
+  "timeout_seconds": 10,
+  "rows": 328,
+  "scores": [
+    {
+      "benchmark": "humaneval_synthetic",
+      "seed": 0,
+      "trial": "baseline",
+      "checkpoint_step": 256,
+      "passed": 7,
+      "tasks": 164,
+      "pass_at_1": 0.042682926829268296,
+      "parse_valid": 53,
+      "followups": 57,
+      "initial_outcome_matches": 164,
+      "final_outcome_matches": 164
+    },
+    {
+      "benchmark": "humaneval_python",
+      "seed": 0,
+      "trial": "baseline",
+      "checkpoint_step": 256,
+      "passed": 0,
+      "tasks": 164,
+      "pass_at_1": 0.0,
+      "parse_valid": 8,
+      "followups": 134,
+      "initial_outcome_matches": 164,
+      "final_outcome_matches": 164
+    }
+  ]
+}

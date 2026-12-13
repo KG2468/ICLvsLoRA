@@ -1,0 +1,10 @@
+{
+  "step": 256,
+  "max_abs_loss_difference": {
+    "train": 0.0,
+    "validation": 0.0
+  },
+  "one_epoch_sha256": "4f16e160bc8458501b2fc397bbe876614e1bb6c7b4bd95e98abf51bbe5ba91f7",
+  "replayed_sha256": "4f16e160bc8458501b2fc397bbe876614e1bb6c7b4bd95e98abf51bbe5ba91f7",
+  "identical_adapter": true
+}

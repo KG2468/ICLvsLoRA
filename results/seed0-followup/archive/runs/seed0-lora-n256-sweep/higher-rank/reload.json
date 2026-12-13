@@ -1,0 +1,16 @@
+{
+  "final": {
+    "step": 256,
+    "validation_loss": 0.7710938453674316,
+    "tokens": 1295,
+    "sha256": "1b0f8c09acedb4bf5ee11447be24d94668315d6bdb7a9de348678aa56049a107",
+    "reloaded_validation_loss": 0.7710938453674316
+  },
+  "best": {
+    "step": 256,
+    "validation_loss": 0.7710938453674316,
+    "tokens": 1295,
+    "sha256": "1b0f8c09acedb4bf5ee11447be24d94668315d6bdb7a9de348678aa56049a107",
+    "reloaded_validation_loss": 0.7710938453674316
+  }
+}

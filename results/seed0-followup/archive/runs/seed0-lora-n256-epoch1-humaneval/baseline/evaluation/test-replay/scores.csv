@@ -1,0 +1,3 @@
+benchmark,seed,trial,checkpoint_step,passed,tasks,pass_at_1,parse_valid,followups,initial_outcome_matches,final_outcome_matches
+humaneval_synthetic,0,baseline,256,7,164,0.042682926829268296,53,57,164,164
+humaneval_python,0,baseline,256,0,164,0.0,8,134,164,164

@@ -1,0 +1,8 @@
+{
+  "trial": "baseline",
+  "restored_step": 64,
+  "replayed_updates": 3,
+  "adam_step_after_replay": 67,
+  "max_abs_training_loss_difference_from_uninterrupted_run": 0.0,
+  "all_token_counts_matched": true
+}
