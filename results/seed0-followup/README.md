@@ -22,3 +22,14 @@ uv run python scripts/plot_seed0_validation.py \
   --summary results/seed0-followup/validation-summary.csv \
   --output learning-curves.png
 ```
+
+## N=64 epoch-one HumanEval verification
+
+Each row in the task-level CSV records the final grade, generation seed, first-turn token count and any code-only follow-up. The counts below cover all 164 tasks per language at update 64. [Per-task results](n64-epoch1/per-task.csv) · [Verification counts](n64-epoch1/verification.csv)
+
+| Benchmark | Parse error | Required function missing | Failed during execution | Passed |
+| --- | ---: | ---: | ---: | ---: |
+| Strict synthetic | 127 | 32 | 5 | 0 |
+| Ordinary Python | 91 | 55 | 18 | 0 |
+
+Regrading the 328 saved answers reproduced every outcome. The same grader passed all 164 official reference solutions in ordinary Python and all 164 after conversion to the seed-0 synthetic language. Retraining reproduced the saved adapter byte for byte. Fresh generations for synthetic `HumanEval/45` and ordinary Python `HumanEval/13` matched the saved outputs and grades.
