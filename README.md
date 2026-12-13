@@ -1,5 +1,20 @@
 # LoRA vs persistent in-context learning, locally on MLX
 
+## Reproduce the final report offline
+
+With Python 3.10 or newer, run the following from the repository root.
+
+```sh
+python scripts/reproduce_paper.py
+```
+
+Open `build/paper/index.html` for 13 numbered tables, seven SVG figures and supplementary tests. The command reads saved scores and requires no model downloads, GPU, API key or third-party packages. See the [paper reproduction guide](docs/paper.md) for a small checkout, input sources, limitations and checks.
+
+## Model runs
+
+The [seed-0 follow-up guide](docs/seed0-followup.md) reproduces the LoRA learning-rate sweep and the strict synthetic and ordinary Python HumanEval evaluations at N=64 and N=256.
+The [measured results and plot-ready CSVs](results/seed0-followup/) cover all seven N=256 trials and four one-epoch checkpoints including the separately supplied N=16 results.
+
 For Google Colab, open [Full_Sweep.ipynb](Full_Sweep.ipynb), select a GPU runtime, run all cells, and authorize Google Drive. The notebook clones the repository into `MyDrive/cs182-sweep/repo` and updates it with `git pull --ff-only` on subsequent sessions. Colab stages code, benchmark data, model weights, and the selected saved run on local storage under `/content/cs182-sweep-local`. It saves prepared datasets and converted weights to Drive, then snapshots new trace records, completed adapters, and reports approximately every 60 seconds and on exit. After a disconnect, run all cells to resume from the latest Drive snapshot. Use one runtime per experiment directory. The notebook manages Python with uv and prompts for Hugging Face access when needed.
 
 
