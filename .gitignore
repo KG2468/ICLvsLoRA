@@ -19,3 +19,6 @@ data/
 
 # Full sweep results are too large to commit; split files under runs/*/splits/ are fine
 runs/**/results.jsonl
+
+# Local outputs of the seed-0 follow-up drivers
+/runs/seed0-lora-*/
