@@ -1,0 +1,14 @@
+{
+  "humaneval_sha256": "7398be0156c6fad01cfb1a68fd4fecc0e66a47a15b4480f5ce3dc3e4783356c5",
+  "archived_small_n_sha256": {
+    "humaneval_synthetic": "e8a88e00bd837a3896dbb3b354e83e1bccdb47977094be7e8419ef87409f3a25",
+    "humaneval_python": "3db5afbb8bc09e4f7178ad9d8f07fcde9fd462e3492901ecb8fa7e50c53a1263"
+  },
+  "archived_n256_sha256": {
+    "humaneval_synthetic": "c49d9a4ccc4d8c147757dffb7f6632f1efe6bed1b6d7aa606eae7dcda62f2d3d",
+    "humaneval_python": "4ccb918eb4ff9df6746c89435fd2a925be91b4fe084693f2852153953d502559"
+  },
+  "matched_prompts": 328,
+  "matched_generation_seeds": 328,
+  "unique_tasks": 164
+}

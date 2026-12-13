@@ -1,0 +1,32 @@
+Three-epoch LoRA sweep on synthetic MBPP
+
+
+
+GitHub revision 2599985379d8b5ab405f0cbbd5dafa27baf40dc0. Qwen3.5-2B FP16. The five model and tokenizer files match the archived seed-0 SHA-256 digests.
+
+All four trials used seed 0 and the archived 256 training and 16 held-out conversations. Each validation is a token-weighted mean over 1,295 scored targets, including the repo's padding target after EOS. Each training epoch scores 16,629 targets.
+
+The optimizer, batch size, training order, module list, dropout, base precision and loss follow the archived seed-0 experiment. The pinned NumPy sampler reproduces all 77 archived cumulative token counts through update 768.
+
+Thirteen validation measurements per trial cover update 0 and every 64 completed updates to 768. The best adapter is the minimum among the 12 positive readings, with ties going to the earliest update. The final adapter is always update 768.
+
+The earlier one-epoch runs saved weights without the Adam moments. Each three-epoch run replayed epoch 1 and then carried Adam's full state forward. Fresh-process validation verified the baseline final and best before the rank-16 trials. Reload results are recorded for all eight adapters.
+
+The update-256 adapter SHA-256 digests matched the one-epoch runs in 4 of 4 trials. Per-trial losses and digests are in epoch1-replay.json.
+
+MLX 0.32.4 and MLX-LM 0.32.2 ran on the Apple M4 Max using the original sweep's Metal command-buffer limits (12 operations and 128 MB). Adapter tensors and optimizer moments use the repo's FP32 setup on the FP16 base.
+
+The original paper baseline last logged validation before update 768 (step 767, loss 0.87091088). Its saved update-768 adapter, rescored on the same 16 examples, gave 0.87004703. The new baseline at 768 gave 0.86703515. Historical strict HumanEval values in main-study-HumanEval-reference.csv apply to the original evaluated conditions.
+
+The plot and summary use measured MBPP validation loss. HumanEval evaluation of the selected sweep adapter is a separate experiment.
+
+
+
+Paths in this ZIP are relative to the repository root. The package includes the earlier run inputs, configs, hashes and losses needed to replay epoch 1. Download/convert the pinned FP16 model as in the repo and use the locked Python environment.
+
+Local Mac training command
+caffeinate -s env HF_HUB_OFFLINE=1 MPLCONFIGDIR=.cache/matplotlib .venv/bin/python -u scripts/extend_seed0_lora_sweep.py run
+
+In the workspace, .resume holds training checkpoints including recent Adam state. The bundle contains inference-ready best and final adapter directories.
+
+Low battery paused GPU work on baseline at update 264 and higher-rank at update 320. The workers resumed in memory on external power. Details are in runtime-events.jsonl.

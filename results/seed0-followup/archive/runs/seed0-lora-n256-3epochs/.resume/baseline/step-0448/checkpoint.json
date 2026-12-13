@@ -1,0 +1,8 @@
+{
+  "step": 448,
+  "validation_loss": 0.7935126423835754,
+  "tokens": 1295,
+  "trained_tokens": 29334,
+  "sha256": "e18f5e2eaa6893ea0887129f78d194727b2c6610c947337bceb42fa149f880bd",
+  "adam_sha256": "afd81480a805690c87feca9d8ed2d6713a33385205bb78b43a127bf8b90ecb91"
+}

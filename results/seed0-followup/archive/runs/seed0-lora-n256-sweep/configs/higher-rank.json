@@ -1,0 +1,38 @@
+{
+  "rank": 16,
+  "alpha": 32,
+  "num_layers": 16,
+  "batch_size": 1,
+  "epochs": 1,
+  "learning_rate": 0.0001,
+  "max_seq_length": 8192,
+  "grad_checkpoint": true,
+  "validation_examples": 16,
+  "seed": 0,
+  "n": 256,
+  "updates": 256,
+  "validation_updates": [
+    0,
+    64,
+    128,
+    192,
+    256
+  ],
+  "scale": 2.0,
+  "dropout": 0.0,
+  "optimizer": "adam",
+  "optimizer_config": {},
+  "grad_accumulation_steps": 1,
+  "lr_schedule": null,
+  "mask_prompt": true,
+  "loss_mask": "mlx_lm.tuner.trainer.default_loss",
+  "enable_thinking": false,
+  "backend": "metal",
+  "model": {
+    "source": "Qwen/Qwen3.5-2B",
+    "revision": "main",
+    "directory": "models/qwen3.5-2b",
+    "precision": "fp16"
+  },
+  "target_modules_reference": "runs/full-keywords-v4-reviewed-gpu-v2/adapters/seed0-n256/adapters.safetensors"
+}

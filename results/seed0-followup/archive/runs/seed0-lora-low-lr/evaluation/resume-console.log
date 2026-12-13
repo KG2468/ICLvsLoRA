@@ -1,0 +1,73 @@
+Matched 328 archived prompts and seeds. Both sandbox controls passed.
+Generating lora/256/0/humaneval_python/HumanEval/100
+Generating lora/256/0/humaneval_python/HumanEval/101
+Generating lora/256/0/humaneval_python/HumanEval/102
+Generating lora/256/0/humaneval_python/HumanEval/103
+Generating lora/256/0/humaneval_python/HumanEval/104
+Generating lora/256/0/humaneval_python/HumanEval/105
+Generating lora/256/0/humaneval_python/HumanEval/106
+Committed 270 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 106}
+Generating lora/256/0/humaneval_python/HumanEval/107
+Generating lora/256/0/humaneval_python/HumanEval/108
+Generating lora/256/0/humaneval_python/HumanEval/109
+Generating lora/256/0/humaneval_python/HumanEval/110
+Generating lora/256/0/humaneval_python/HumanEval/111
+Generating lora/256/0/humaneval_python/HumanEval/112
+Generating lora/256/0/humaneval_python/HumanEval/113
+Generating lora/256/0/humaneval_python/HumanEval/114
+Generating lora/256/0/humaneval_python/HumanEval/115
+Generating lora/256/0/humaneval_python/HumanEval/116
+Committed 280 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 116}
+Generating lora/256/0/humaneval_python/HumanEval/117
+Generating lora/256/0/humaneval_python/HumanEval/118
+Generating lora/256/0/humaneval_python/HumanEval/119
+Generating lora/256/0/humaneval_python/HumanEval/120
+Generating lora/256/0/humaneval_python/HumanEval/121
+Generating lora/256/0/humaneval_python/HumanEval/122
+Generating lora/256/0/humaneval_python/HumanEval/123
+Generating lora/256/0/humaneval_python/HumanEval/124
+Generating lora/256/0/humaneval_python/HumanEval/125
+Generating lora/256/0/humaneval_python/HumanEval/126
+Committed 290 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 126}
+Generating lora/256/0/humaneval_python/HumanEval/127
+Generating lora/256/0/humaneval_python/HumanEval/128
+Generating lora/256/0/humaneval_python/HumanEval/129
+Generating lora/256/0/humaneval_python/HumanEval/130
+Generating lora/256/0/humaneval_python/HumanEval/131
+Generating lora/256/0/humaneval_python/HumanEval/132
+Generating lora/256/0/humaneval_python/HumanEval/133
+Generating lora/256/0/humaneval_python/HumanEval/134
+Generating lora/256/0/humaneval_python/HumanEval/135
+Generating lora/256/0/humaneval_python/HumanEval/136
+Committed 300 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 136}
+Generating lora/256/0/humaneval_python/HumanEval/137
+Generating lora/256/0/humaneval_python/HumanEval/138
+Generating lora/256/0/humaneval_python/HumanEval/139
+Generating lora/256/0/humaneval_python/HumanEval/140
+Generating lora/256/0/humaneval_python/HumanEval/141
+Generating lora/256/0/humaneval_python/HumanEval/142
+Generating lora/256/0/humaneval_python/HumanEval/143
+Generating lora/256/0/humaneval_python/HumanEval/144
+Generating lora/256/0/humaneval_python/HumanEval/145
+Generating lora/256/0/humaneval_python/HumanEval/146
+Committed 310 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 146}
+Generating lora/256/0/humaneval_python/HumanEval/147
+Generating lora/256/0/humaneval_python/HumanEval/148
+Generating lora/256/0/humaneval_python/HumanEval/149
+Generating lora/256/0/humaneval_python/HumanEval/150
+Generating lora/256/0/humaneval_python/HumanEval/151
+Generating lora/256/0/humaneval_python/HumanEval/152
+Generating lora/256/0/humaneval_python/HumanEval/153
+Generating lora/256/0/humaneval_python/HumanEval/154
+Generating lora/256/0/humaneval_python/HumanEval/155
+Generating lora/256/0/humaneval_python/HumanEval/156
+Committed 320 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 156}
+Generating lora/256/0/humaneval_python/HumanEval/157
+Generating lora/256/0/humaneval_python/HumanEval/158
+Generating lora/256/0/humaneval_python/HumanEval/159
+Generating lora/256/0/humaneval_python/HumanEval/160
+Generating lora/256/0/humaneval_python/HumanEval/161
+Generating lora/256/0/humaneval_python/HumanEval/162
+Generating lora/256/0/humaneval_python/HumanEval/163
+Committed 328 of 328 {'humaneval_synthetic': 164, 'humaneval_python': 164}
+Verified both 164-task evaluations [{'benchmark': 'humaneval_synthetic', 'seed': 0, 'passed': 18, 'tasks': 164, 'pass_at_1': 0.10975609756097561, 'parse_valid': 81, 'followups': 87, 'trial': 'r8-a16-lr5e-5', 'checkpoint_step': 256, 'checkpoint_sha256': 'b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1'}, {'benchmark': 'humaneval_python', 'seed': 0, 'passed': 23, 'tasks': 164, 'pass_at_1': 0.1402439024390244, 'parse_valid': 76, 'followups': 97, 'trial': 'r8-a16-lr5e-5', 'checkpoint_step': 256, 'checkpoint_sha256': 'b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1'}]

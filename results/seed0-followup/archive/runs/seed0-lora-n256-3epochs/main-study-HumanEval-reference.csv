@@ -1,0 +1,9 @@
+source,condition,n,epochs,seeds,benchmark,scoring,correct,total,pass_at_1
+main study,icl,256,,0,humaneval_synthetic,strict,11,164,0.06707317073170732
+main study,icl,256,,0/1/2,humaneval_synthetic,strict,28,492,0.056910569105691054
+main study,icl,256,,0,humaneval_python,strict,92,164,0.5609756097560976
+main study,icl,256,,0/1/2,humaneval_python,strict,282,492,0.573170731707317
+main study,lora,256,3,0,humaneval_synthetic,strict,9,164,0.054878048780487805
+main study,lora,256,3,0/1/2,humaneval_synthetic,strict,13,492,0.026422764227642278
+main study,lora,256,3,0,humaneval_python,strict,0,164,0.0
+main study,lora,256,3,0/1/2,humaneval_python,strict,0,492,0.0

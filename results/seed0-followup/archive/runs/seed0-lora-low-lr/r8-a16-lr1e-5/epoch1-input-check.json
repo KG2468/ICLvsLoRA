@@ -1,0 +1,9 @@
+{
+  "reference": "runs/seed0-lora-n256-3epochs/baseline",
+  "matched_train_updates": 256,
+  "matched_validation_measurements": 5,
+  "trained_tokens": 16629,
+  "initial_validation_loss": 1.982343077659607,
+  "first_batch_loss": 3.404606580734253,
+  "new_update_256_adapter_sha256": "04155e740e652db4aba30bc7a966af22559add9493a11230d66b6755a788674d"
+}

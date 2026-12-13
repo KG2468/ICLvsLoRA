@@ -1,0 +1,31 @@
+{
+  "adapter_sha256": "b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1",
+  "rows": 328,
+  "results_sha256": "f0197b42af818f7212d4fb2e72386397a251a3b70f5a0a9a83f8f794ae9c4938",
+  "scores": [
+    {
+      "benchmark": "humaneval_synthetic",
+      "seed": 0,
+      "passed": 18,
+      "tasks": 164,
+      "pass_at_1": 0.10975609756097561,
+      "parse_valid": 81,
+      "followups": 87,
+      "trial": "r8-a16-lr5e-5",
+      "checkpoint_step": 256,
+      "checkpoint_sha256": "b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1"
+    },
+    {
+      "benchmark": "humaneval_python",
+      "seed": 0,
+      "passed": 23,
+      "tasks": 164,
+      "pass_at_1": 0.1402439024390244,
+      "parse_valid": 76,
+      "followups": 97,
+      "trial": "r8-a16-lr5e-5",
+      "checkpoint_step": 256,
+      "checkpoint_sha256": "b18650073725047e6bbe401101c3876066158078051e2f8906a2c10f1c22d3e1"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "source": "runs/full-keywords-v4-reviewed-gpu-v2/adapters/seed0-n256",
+  "seed": 0,
+  "n": 256,
+  "epochs": 3,
+  "confirmed_sha256": "3336056d126f57bf00d472f679d4ec2fc88c28ac0d051b9daa15e4c361bad4e9",
+  "rescored_step": 768,
+  "rescored_validation_loss": 0.8700470328330994,
+  "scored_targets": 1295,
+  "last_original_log_validation": {
+    "kind": "validation",
+    "iteration": 767,
+    "val_loss": 0.8709108829498291,
+    "val_time": 2.8917811666615307
+  },
+  "metric": "Same fixed-order full held-out synthetic MBPP validation as the three-epoch sweep."
+}

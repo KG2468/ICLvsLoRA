@@ -1,0 +1,5 @@
+trial,rank,alpha,learning_rate,best_validation_loss,best_step,final_validation_loss,final_step,best_checkpoint,final_checkpoint
+baseline,8,16,0.0001,0.728343665599823,256,0.728343665599823,256,baseline/best,baseline/final
+higher-rank,16,32,0.0001,0.7710938453674316,256,0.7710938453674316,256,higher-rank/best,higher-rank/final
+lower-alpha,16,16,0.0001,0.7625396847724915,256,0.7625396847724915,256,lower-alpha/best,lower-alpha/final
+higher-lr,16,32,0.0002,1.0434143543243408,256,1.0434143543243408,256,higher-lr/best,higher-lr/final

@@ -1,0 +1,5 @@
+{
+  "launch_runner_sha256": "c0672ef2d5c6f7cd5c58f462fdfe5e51e35cbb897445e5280a01be2e33496507",
+  "current_runner_sha256": "5f74ee9d203efb586cfe6ae5191dfeaf1b3825575e43b552ee04435b37f8e796",
+  "change": "During an independent recovery test, the pinned MLX random key was found to be read-only. The resume branch now restores its two uint32 words via mx.random.seed and verifies the resulting key. This branch is only reached when loading a saved optimizer checkpoint."
+}

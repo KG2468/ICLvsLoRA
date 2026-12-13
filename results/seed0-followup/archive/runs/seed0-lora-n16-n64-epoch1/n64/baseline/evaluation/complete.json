@@ -1,0 +1,46 @@
+{
+  "rows": 328,
+  "independent_rescore_matches": 328,
+  "results_sha256": "e0cfdf7d850952d15b2b82d6ede8cb9e116c522b9d431d3da4720545a0220d42",
+  "adapter_sha256": "0b9d6d0066a1c3a6fbbc301bd0453e5b8c4782a12eb945f838fcfa1e1d0c172d",
+  "scores": [
+    {
+      "trial": "baseline",
+      "n": 64,
+      "seed": 0,
+      "epoch": 1,
+      "step": 64,
+      "rank": 8,
+      "alpha": 16,
+      "learning_rate": 0.0001,
+      "checkpoint": "runs/seed0-lora-n16-n64-epoch1/n64/baseline/final",
+      "adapter_sha256": "0b9d6d0066a1c3a6fbbc301bd0453e5b8c4782a12eb945f838fcfa1e1d0c172d",
+      "validation_loss": 0.9876083731651306,
+      "benchmark": "humaneval_synthetic",
+      "passed": 0,
+      "tasks": 164,
+      "pass_at_1": 0.0,
+      "parse_valid": 5,
+      "followups": 133
+    },
+    {
+      "trial": "baseline",
+      "n": 64,
+      "seed": 0,
+      "epoch": 1,
+      "step": 64,
+      "rank": 8,
+      "alpha": 16,
+      "learning_rate": 0.0001,
+      "checkpoint": "runs/seed0-lora-n16-n64-epoch1/n64/baseline/final",
+      "adapter_sha256": "0b9d6d0066a1c3a6fbbc301bd0453e5b8c4782a12eb945f838fcfa1e1d0c172d",
+      "validation_loss": 0.9876083731651306,
+      "benchmark": "humaneval_python",
+      "passed": 0,
+      "tasks": 164,
+      "pass_at_1": 0.0,
+      "parse_valid": 18,
+      "followups": 116
+    }
+  ]
+}

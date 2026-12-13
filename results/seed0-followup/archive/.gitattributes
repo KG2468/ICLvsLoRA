@@ -1,0 +1,3 @@
+# Preserve the original bytes of run files, including evaluator CSV line endings.
+* -text -whitespace
+*.safetensors binary

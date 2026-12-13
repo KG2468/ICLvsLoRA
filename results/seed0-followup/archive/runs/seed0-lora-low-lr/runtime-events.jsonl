@@ -1,0 +1,4 @@
+{"event": "paused on low battery", "trial": "r8-a16-lr5e-5", "step": 45, "battery_percent": 7, "utc": "2026-12-12T07:09:14.979772+00:00"}
+{"event": "resumed briefly to persist first full recovery checkpoint", "trial": "r8-a16-lr5e-5", "step": 45, "battery_percent": 7, "utc": "2026-12-12T07:10:13.845562+00:00"}
+{"event": "paused again after checkpoint attempt", "trial": "r8-a16-lr5e-5", "step": 64, "battery_percent": 6, "utc": "2026-12-12T07:11:24.385224+00:00"}
+{"event": "resumed on external power", "trial": "r8-a16-lr5e-5", "step": 64, "battery_percent": 7, "utc": "2026-12-12T07:13:55.557576+00:00"}
